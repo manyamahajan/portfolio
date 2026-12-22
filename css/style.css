@@ -1397,12 +1397,12 @@ dialog button {
   }
   .tabs a span,
   .tabs a[aria-current] span {
-    padding: 8px 14px 8px 7px;
+    padding: 10px 14px 10px 7px;
     font-size: 11.8px;
     clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
   }
   .tabs .home span {
-    padding: 8px 7px 8px 14px;
+    padding: 10px 7px 10px 14px;
     clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
   }
   .stickers {
@@ -1433,7 +1433,8 @@ dialog button {
     margin-bottom: 40px;
   }
   .memo {
-    margin: 0 0 0 -34px;
+    width: min(276px, 100vw - 48px);
+    margin: 0 0 0 -16px;
   }
   .head p {
     font-size: 15.5px;
@@ -1539,6 +1540,27 @@ dialog button {
   }
   .buildbar p {
     min-width: 100%;
+  }
+}
+/* small phones */
+@media (max-width: 480px) {
+  .kit ul {
+    columns: 1;
+  }
+}
+@media (max-width: 380px) {
+  .tabs {
+    gap: 2px;
+    padding: 0;
+  }
+  .tabs a span,
+  .tabs a[aria-current] span {
+    padding: 10px 10px 10px 5px;
+    font-size: 10.6px;
+    letter-spacing: -0.01em;
+  }
+  .tabs .home span {
+    padding: 10px 5px 10px 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
