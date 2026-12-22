@@ -1,0 +1,178 @@
+/* The pictures of the objects. Use one with <i class="sprite s-NAME"></i>. */
+.sprite {
+  display: block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.s-bearing {
+  aspect-ratio: 277/277;
+  background-image: url("../assets/objects/bearing.webp");
+}
+.s-board {
+  aspect-ratio: 601/508;
+  background-image: url("../assets/objects/board.webp");
+}
+.s-bolt {
+  aspect-ratio: 265/173;
+  background-image: url("../assets/objects/bolt.webp");
+}
+.s-brush {
+  aspect-ratio: 947/543;
+  background-image: url("../assets/objects/brush.webp");
+}
+.s-fan_blades {
+  aspect-ratio: 346/346;
+  background-image: url("../assets/objects/fan_blades.webp");
+}
+.s-fan_frame {
+  aspect-ratio: 578/462;
+  background-image: url("../assets/objects/fan_frame.webp");
+}
+.s-gearL_big {
+  aspect-ratio: 335/335;
+  background-image: url("../assets/objects/gearL_big.webp");
+}
+.s-gearL_mid {
+  aspect-ratio: 242/242;
+  background-image: url("../assets/objects/gearL_mid.webp");
+}
+.s-gearL_sm {
+  aspect-ratio: 196/196;
+  background-image: url("../assets/objects/gearL_sm.webp");
+}
+.s-gear_big {
+  aspect-ratio: 335/335;
+  background-image: url("../assets/objects/gear_big.webp");
+}
+.s-gear_mid {
+  aspect-ratio: 242/242;
+  background-image: url("../assets/objects/gear_mid.webp");
+}
+.s-gear_sm {
+  aspect-ratio: 196/196;
+  background-image: url("../assets/objects/gear_sm.webp");
+}
+.s-knife {
+  aspect-ratio: 774/497;
+  background-image: url("../assets/objects/knife.webp");
+}
+.s-note_g {
+  aspect-ratio: 522/522;
+  background-image: url("../assets/objects/note_g.webp");
+}
+.s-note_l {
+  aspect-ratio: 554/554;
+  background-image: url("../assets/objects/note_l.webp");
+}
+.s-note_p {
+  aspect-ratio: 522/522;
+  background-image: url("../assets/objects/note_p.webp");
+}
+.s-note_y {
+  aspect-ratio: 522/522;
+  background-image: url("../assets/objects/note_y.webp");
+}
+.s-nut {
+  aspect-ratio: 138/138;
+  background-image: url("../assets/objects/nut.webp");
+}
+.s-paint_red {
+  aspect-ratio: 554/346;
+  background-image: url("../assets/objects/paint_red.webp");
+}
+.s-pans {
+  aspect-ratio: 728/462;
+  background-image: url("../assets/objects/pans.webp");
+}
+.s-paper {
+  aspect-ratio: 1407/648;
+  background-image: url("../assets/objects/paper.webp");
+}
+.s-pencil {
+  aspect-ratio: 786/254;
+  background-image: url("../assets/objects/pencil.webp");
+}
+.s-r_arm {
+  aspect-ratio: 173/381;
+  background-image: url("../assets/objects/r_arm.webp");
+}
+.s-r_base {
+  aspect-ratio: 439/231;
+  background-image: url("../assets/objects/r_base.webp");
+}
+.s-r_body {
+  aspect-ratio: 369/369;
+  background-image: url("../assets/objects/r_body.webp");
+}
+.s-r_head {
+  aspect-ratio: 404/346;
+  background-image: url("../assets/objects/r_head.webp");
+}
+.s-ruler {
+  aspect-ratio: 924/716;
+  background-image: url("../assets/objects/ruler.webp");
+}
+.s-servo {
+  aspect-ratio: 751/369;
+  background-image: url("../assets/objects/servo.webp");
+}
+.s-servo_base {
+  aspect-ratio: 751/369;
+  background-image: url("../assets/objects/servo_base.webp");
+}
+.s-servo_horn {
+  aspect-ratio: 265/265;
+  background-image: url("../assets/objects/servo_horn.webp");
+}
+.s-shaving {
+  aspect-ratio: 277/219;
+  background-image: url("../assets/objects/shaving.webp");
+}
+.s-stick_gh {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_gh.webp");
+}
+.s-stick_gh_up {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_gh_up.webp");
+}
+.s-stick_li {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_li.webp");
+}
+.s-stick_li_up {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_li_up.webp");
+}
+.s-stick_su {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_su.webp");
+}
+.s-stick_su_up {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_su_up.webp");
+}
+.s-strip {
+  aspect-ratio: 289/138;
+  background-image: url("../assets/objects/strip.webp");
+}
+.s-tape {
+  aspect-ratio: 497/497;
+  background-image: url("../assets/objects/tape.webp");
+}
+.s-tube_red {
+  aspect-ratio: 543/312;
+  background-image: url("../assets/objects/tube_red.webp");
+}
+.s-tube_yel {
+  aspect-ratio: 578/323;
+  background-image: url("../assets/objects/tube_yel.webp");
+}
+.s-wheel {
+  aspect-ratio: 601/601;
+  background-image: url("../assets/objects/wheel.webp");
+}
+.s-wires {
+  aspect-ratio: 612/369;
+  background-image: url("../assets/objects/wires.webp");
+}

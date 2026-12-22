@@ -1,0 +1,14 @@
+/* =====================================================================
+   EDIT ME FIRST. These fill in everywhere on the site.
+   ===================================================================== */
+const ME = {
+  name: "Manya Mahajan",
+  email: "manyamahajan2008@gmail.com",
+  photo: "", // for example "images/me.jpg" (goes in the photo on the desk)
+
+  // Paste the full links, starting with https://
+  // While a link is empty, its sticker shows but can't be clicked.
+  github: "",
+  linkedin: "",
+  substack: "",
+};
