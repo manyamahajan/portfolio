@@ -369,7 +369,7 @@ blockquote {
   rotate: -14deg;
 }
 .sheet .part[data-part="head"] {
-  top: -250px;
+  top: -30px;
   rotate: -10deg;
 }
 .sheet .part[data-part="base"] {
@@ -1060,51 +1060,153 @@ a.note:hover b {
   margin: 10px 0 0;
 }
 .gallery {
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  z-index: 4;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 44px 28px;
-  margin-bottom: 56px;
+  gap: 46px 34px;
+  margin: 64px 0 84px;
 }
 .piece {
+  position: relative;
   grid-column: span 2;
+  align-self: start;
+  padding: 15px 15px 20px;
+  margin-top: var(--drop);
+  rotate: var(--r);
+  translate: var(--dx, 0px) var(--dy, 0px);
+  cursor: grab;
+  touch-action: pan-y;
+  background: linear-gradient(155deg, #fffefb, #f4f1e9);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 2px rgba(90, 80, 60, 0.25),
+    0 1px 2px rgba(4, 14, 32, 0.45),
+    5px 8px 12px rgba(4, 14, 32, 0.3),
+    14px 22px 34px rgba(4, 14, 32, 0.3);
+  transition:
+    rotate 0.25s ease-out,
+    scale 0.25s ease-out,
+    box-shadow 0.25s ease-out;
 }
 .piece.wide {
   grid-column: span 4;
 }
+.piece:hover,
+.piece:focus-within {
+  rotate: calc(var(--r) * 0.25);
+  scale: 1.025;
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 2px 3px rgba(4, 14, 32, 0.4),
+    10px 16px 22px rgba(4, 14, 32, 0.3),
+    24px 36px 54px rgba(4, 14, 32, 0.3);
+}
+.piece.held {
+  cursor: grabbing;
+  z-index: 3;
+  transition: none;
+}
+.piece > .s-strip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: min(46%, 170px);
+  translate: -50% -50%;
+  pointer-events: none;
+}
 .piece button {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
   border: 0;
-  background: #e6eaee;
+  overflow: hidden;
+  background: #20242b;
   cursor: zoom-in;
-  box-shadow:
-    0 0 1px rgba(0, 0, 0, 0.45),
-    1px 2px 3px rgba(10, 24, 46, 0.22),
-    6px 9px 18px rgba(10, 24, 46, 0.17);
+  aspect-ratio: 4/5;
+}
+/* the two standees stand on either side of the page, a little past its edges */
+.piece.tall {
+  grid-row: span 2;
+  align-self: center;
+}
+.piece.tall.left {
+  margin-left: -48px;
+}
+.piece.tall.right {
+  margin-right: -48px;
+}
+.piece.tall button {
+  aspect-ratio: 3213/7559;
+}
+.piece.wide button {
+  aspect-ratio: 99/70;
+}
+.piece.square button {
+  aspect-ratio: 1;
 }
 .piece button > * {
   width: 100%;
-  height: auto;
-}
-.piece .fit {
-  aspect-ratio: 4/5;
+  height: 100%;
   object-fit: cover;
+  object-position: top;
+  pointer-events: none;
 }
-.piece.wide .fit {
-  aspect-ratio: 176/107;
+/* glossy film over the picture */
+.piece button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 5px rgba(0, 0, 0, 0.45),
+    inset 0 0 1px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05) 26%,
+    transparent 27%,
+    transparent 68%,
+    rgba(255, 255, 255, 0.07)
+  );
 }
 .piece figcaption {
-  margin-top: 14px;
-  font-size: 13.5px;
+  margin-top: 17px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--soft);
 }
 .piece strong {
   display: block;
-  font: 800 18px/1.25 var(--display);
-  letter-spacing: -0.025em;
+  font: 800 20px/1.2 var(--display);
+  letter-spacing: -0.03em;
   color: var(--ink);
+}
+.piece .notes {
+  display: none;
+}
+#p-design .head {
+  margin-bottom: 0;
+}
+#p-design .head + * {
+  margin-top: 0;
+}
+#p-design .sheet:not(.short) {
+  padding-bottom: 30px;
+}
+.sheet.short {
+  padding-top: 44px;
+  padding-bottom: 48px;
+}
+.sheet.short .kit {
+  border-top: 0;
+  padding-top: 0;
 }
 dialog {
   border: 0;
@@ -1118,13 +1220,46 @@ dialog {
 dialog::backdrop {
   background: rgba(9, 22, 42, 0.86);
 }
-dialog .big > * {
+#zoom .print {
+  background: linear-gradient(155deg, #fffefb, #f4f1e9);
+  padding: 18px 18px 22px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.55);
+  width: max-content;
+  max-width: 94vw;
+  margin: auto;
+}
+#zoom .big > * {
   display: block;
-  max-width: 88vw;
-  max-height: 80vh;
   width: auto;
-  height: 80vh;
+  height: auto;
+  max-width: calc(94vw - 36px);
+  max-height: 62vh;
   object-fit: contain;
+}
+#zoom .big > svg {
+  height: 66vh;
+}
+#zoom.tall .big {
+  max-height: 64vh;
+  overflow-y: auto;
+}
+#zoom.tall .big > * {
+  width: min(640px, calc(94vw - 36px));
+  max-height: none;
+}
+#zoom .words {
+  margin-top: 16px;
+  width: 0;
+  min-width: 100%;
+}
+#zoom .words h3 {
+  font: 800 24px/1.15 var(--display);
+  letter-spacing: -0.035em;
+  margin-bottom: 6px;
+}
+#zoom .words p {
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 dialog form {
   text-align: center;
@@ -1309,14 +1444,39 @@ dialog button {
   .project.lead h3 {
     font-size: 30px;
   }
+  .piece.tall.left,
+  .piece.tall.right {
+    margin-inline: 0;
+  }
   .gallery {
-    gap: 32px 18px;
+    grid-auto-flow: dense;
+    gap: 26px 14px;
+    margin: 38px 4px 50px;
   }
   .piece {
     grid-column: span 3;
+    padding: 9px 9px 13px;
   }
   .piece.wide {
     grid-column: span 6;
+  }
+  .piece strong {
+    font-size: 16px;
+  }
+  .piece figcaption {
+    margin-top: 11px;
+    font-size: 12px;
+  }
+  #zoom .big > svg {
+    height: auto;
+    width: 86vw;
+  }
+  #zoom .words {
+    display: block;
+  }
+  #zoom .words h3 {
+    max-width: none;
+    margin-bottom: 6px;
   }
   .role {
     grid-template-columns: 1fr;

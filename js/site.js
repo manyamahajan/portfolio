@@ -86,14 +86,51 @@ function say(text, el, ms = 3200) {
   tipT = setTimeout(() => tip.classList.remove("on"), ms);
 }
 
-/* click a design piece to enlarge it */
+/* click a design polaroid to open it, or drag it around the mat */
 const zoom = document.getElementById("zoom");
-$(".piece button").forEach((b) =>
-  b.addEventListener("click", () => {
-    zoom.firstChild.replaceChildren(b.firstElementChild.cloneNode(true));
+$(".piece").forEach((p) => {
+  let from = null,
+    moved = false,
+    pos = [0, 0];
+  p.addEventListener("pointerdown", (e) => {
+    moved = false;
+    if (e.button || e.pointerType === "touch") return;
+    e.preventDefault();
+    from = [e.clientX - pos[0], e.clientY - pos[1], e.clientX, e.clientY];
+  });
+  p.addEventListener("pointermove", (e) => {
+    if (!from) return;
+    if (!moved) {
+      if (Math.hypot(e.clientX - from[2], e.clientY - from[3]) < 5) return;
+      moved = true;
+      p.setPointerCapture(e.pointerId);
+      p.classList.add("held");
+    }
+    pos = [e.clientX - from[0], e.clientY - from[1]];
+    p.style.setProperty("--dx", pos[0] + "px");
+    p.style.setProperty("--dy", pos[1] + "px");
+  });
+  const drop = () => {
+    from = null;
+    p.classList.remove("held");
+  };
+  p.addEventListener("pointerup", drop);
+  p.addEventListener("pointercancel", drop);
+  p.addEventListener("click", () => {
+    if (moved) {
+      moved = false;
+      return;
+    }
+    zoom
+      .querySelector(".big")
+      .replaceChildren(p.querySelector("button").firstElementChild.cloneNode(true));
+    zoom.querySelector("h3").textContent = p.querySelector("strong").textContent;
+    zoom.querySelector(".words p").textContent = p.querySelector(".notes")?.textContent ?? "";
+    zoom.classList.toggle("tall", p.classList.contains("tall"));
     zoom.showModal();
-  }),
-);
+    zoom.querySelector(".big").scrollTop = 0;
+  });
+});
 zoom.addEventListener("click", (e) => {
   if (e.target === zoom) zoom.close();
 });
