@@ -6,21 +6,35 @@ const cv = document.getElementById("paint"),
   brushEl = document.getElementById("brush");
 let colour = null,
   painted = false,
-  stroke = null;
+  stroke = null,
+  ink = 0; // how much paint is left on the brush: 1 is a fresh dip, 0 is dry
+const inkState = () => (ink <= 0 ? 0 : ink < 0.25 ? 1 : 2);
 function showBar() {
   bar.hidden = !colour && !painted;
-  bar.firstElementChild.textContent = colour ? "Painting with " + colour.name : "Nice painting";
+  bar.firstElementChild.textContent = !colour
+    ? "Nice painting"
+    : ink <= 0
+      ? "Out of paint. Dip the brush again"
+      : ink < 0.25
+        ? "Running low on " + colour.name
+        : "Painting with " + colour.name;
+  bar.style.setProperty("--left", Math.max(0, ink));
+  bar.classList.toggle("dry", !!colour && ink <= 0);
   bar.querySelector('[data-do="down"]').hidden = !colour;
   document.body.classList.toggle("painting", !bar.hidden);
 }
 function hold(btn) {
   $(".pans .sel").forEach((b) => b.classList.remove("sel"));
   colour = btn ? { c: btn.dataset.c, name: btn.dataset.colour } : null;
+  ink = colour ? 1 : 0;
   btn?.classList.add("sel");
   cv.classList.toggle("on", !!colour);
   brushEl.style.visibility = colour ? "hidden" : "";
   hand.style.display = "none";
-  if (colour) hand.style.setProperty("--c", colour.c);
+  if (colour) {
+    hand.style.setProperty("--c", colour.c);
+    bar.style.setProperty("--c", colour.c);
+  }
   showBar();
 }
 $(".pans button").forEach((b) =>
@@ -53,7 +67,8 @@ desk.addEventListener("pointermove", follow);
 desk.addEventListener("pointerleave", () => (hand.style.display = "none"));
 /* The paint has real thickness. For every pixel we store how thick the paint is (H), its colour
    (P) and how much it covers the mat (A). Light from the top left is then worked out from H. */
-const BRUSH = { width: 17, runsDryAfter: 1400, thickness: 1, shine: 0.8 }; // try changing these
+/* runsDryAfter: how far, in pixels, one dip of paint lasts before the brush is dry */
+const BRUSH = { width: 17, runsDryAfter: 3000, thickness: 1, shine: 0.8 }; // try changing these
 let W = 0,
   HH = 0,
   D = 1,
@@ -218,6 +233,7 @@ function newStroke(x, y) {
     mx: x,
     my: y,
     len: 0,
+    ink, // paint on the brush when this stroke began
     dir: null,
     half: BRUSH.width * (small() ? 0.62 : 1) * D,
     seed: row,
@@ -239,6 +255,9 @@ function newStroke(x, y) {
   return s;
 }
 
+/* paint left on the brush partway through a stroke */
+const left = (s) => Math.max(0, s.ink - s.len / (BRUSH.runsDryAfter * D));
+
 /* press the flat brush down once at x, y */
 function dab(s, x, y) {
   bristles(s);
@@ -247,7 +266,7 @@ function dab(s, x, y) {
     c = Math.cos(s.dir),
     n = Math.sin(s.dir),
     reach = Math.ceil(R + T * 2);
-  const load = Math.max(0, 1 - s.len / (BRUSH.runsDryAfter * D)),
+  const load = left(s),
     blob = 0.5 * Math.exp(-s.len / (10 * D)) + s.end;
   const x0 = Math.max(1, Math.floor(x - reach)),
     x1 = Math.min(W - 2, Math.ceil(x + reach)),
@@ -267,6 +286,8 @@ function dab(s, x, y) {
       const hair = s.hair[j] * (1 - e) + s.hair[j + 1] * e;
       const grain = load > 0.75 ? 0.5 : smooth(px / D / 1.7, py / D / 1.7);
       let wet = clamp((load * 1.75 + hair * 1.5 + grain * 0.45 - 1.02) * 3);
+      if (wet <= 0) continue;
+      wet *= clamp(load * 6); // the last of the paint fades out to nothing
       if (wet <= 0) continue;
       wet *= clamp((1 - Math.abs(v)) * R * 0.75) * clamp((1 - u) * 2.5);
       const i = py * W + px,
@@ -331,6 +352,10 @@ const at = (e) => {
 cv.addEventListener("pointerdown", (e) => {
   if (!colour || e.button) return;
   e.preventDefault();
+  if (ink <= 0) {
+    say("Out of paint. Click a colour to dip the brush again", $(".pans .sel")[0] || bar);
+    return;
+  }
   sizeCanvas();
   follow(e);
   cv.setPointerCapture(e.pointerId);
@@ -342,6 +367,10 @@ cv.addEventListener("pointermove", (e) => {
   if (!stroke) return;
   const all = e.getCoalescedEvents?.() ?? [];
   for (const p of all.length ? all : [e]) moveTo(stroke, ...at(p));
+  const was = inkState();
+  ink = left(stroke);
+  if (inkState() !== was) showBar();
+  else bar.style.setProperty("--left", ink);
 });
 for (const n of ["pointerup", "pointercancel"])
   cv.addEventListener(n, () => {
@@ -350,12 +379,15 @@ for (const n of ["pointerup", "pointercancel"])
       if (s.len < 1) {
         s.dir = 0.6;
         for (let i = -9; i <= 9; i++) dab(s, s.x + i * D, s.y + i * 0.5 * D);
+        s.ink -= 0.02; // a dab uses a little paint too
       } else {
         (moveTo(s, s.px + (s.px - s.mx) * 0.5, s.py + (s.py - s.my) * 0.5),
           (s.end = 0.35),
           dab(s, s.mx, s.my),
           dab(s, s.mx, s.my));
       }
+      ink = left(s);
+      showBar();
     }
     stroke = null;
   });

@@ -270,6 +270,20 @@ blockquote {
     0 1px 2px rgba(4, 14, 32, 0.4),
     4px 7px 14px rgba(4, 14, 32, 0.3);
 }
+/* how much paint is left on the brush */
+.paintbar .level {
+  width: 46px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--c, var(--ink)) calc(var(--left, 1) * 100%), var(--rule) 0);
+  box-shadow: inset 0 0 0 1px rgba(21, 32, 46, 0.25);
+}
+.paintbar:not(:has(button[data-do="down"]:not([hidden]))) .level {
+  display: none;
+}
+.paintbar.dry span {
+  color: #b3261e;
+}
 .paintbar[hidden],
 #tray[hidden] {
   display: none;
@@ -1521,6 +1535,9 @@ dialog button {
   }
   .painting #tray {
     display: none;
+  }
+  .painting .mail {
+    z-index: 3; /* keep the email tape under the paint bar */
   }
   .sheet .part {
     position: relative;
