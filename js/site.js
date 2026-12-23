@@ -28,6 +28,9 @@ const names = {
   home: "portfolio",
   robotics: "Robotics",
   programming: "Programming",
+  generative: "Generative Art",
+  gamedev: "Game Development",
+  datascience: "Data Science",
   design: "Graphic Design",
   leadership: "Leadership",
 };
