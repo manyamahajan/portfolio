@@ -254,9 +254,10 @@ blockquote {
     0 0 0 4px var(--ink);
 }
 .paintbar {
-  position: absolute;
+  position: fixed; /* top of the screen, clear of the notes and the email tape */
   left: 50%;
-  top: calc(19.05 * var(--cm));
+  top: 14px;
+  z-index: 12;
   translate: -50% 0;
   display: flex;
   gap: 8px;
