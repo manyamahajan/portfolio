@@ -772,7 +772,7 @@ a.note:hover b {
   left: 50%;
   bottom: calc(0.35 * var(--cm));
   translate: -50% 0;
-  width: calc(8 * var(--cm));
+  width: calc(12.5 * var(--cm));
   z-index: 4;
   text-decoration: none;
 }
@@ -782,8 +782,8 @@ a.note:hover b {
   display: grid;
   place-items: center;
   rotate: 3deg;
-  font: 500 max(13px, calc(0.46 * var(--cm)))/1 var(--body);
-  padding-right: 4%;
+  font: 500 max(12px, calc(0.44 * var(--cm)))/1 var(--body);
+  padding-right: 3%;
 }
 .mail:hover span {
   text-decoration: underline;
@@ -1425,11 +1425,11 @@ dialog button {
     margin: -9vw 0 0 2vw;
   }
   .mail {
-    width: 56vw;
+    width: 92vw;
     bottom: 2vw;
   }
   .mail span {
-    font-size: 15px;
+    font-size: max(11px, 3.3vw);
   }
   .wrap {
     width: 100%;
