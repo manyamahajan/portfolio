@@ -8,7 +8,7 @@ const ME = {
 
   // Paste the full links, starting with https://
   // While a link is empty, its sticker shows but can't be clicked.
-  github: "",
+  github: "https://github.com/manyamahajan",
   linkedin: "",
   substack: "",
 };
