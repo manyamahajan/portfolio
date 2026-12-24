@@ -1349,6 +1349,51 @@ dialog button {
   color: var(--soft);
 }
 
+/* Leadership as a timeline: a line down the page with a dot for each role */
+.timeline {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+/* the line runs from each dot down to the next one */
+.timeline .role::after {
+  content: "";
+  position: absolute;
+  left: 200px;
+  top: 50px;
+  bottom: -33px;
+  width: 3px;
+  background: var(--accent);
+}
+.timeline .role:last-child::after {
+  display: none;
+}
+.timeline .role {
+  border-top: 0;
+  padding: 26px 0;
+  column-gap: 64px;
+}
+.timeline .role::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 193px;
+  top: 33px;
+  width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--sheet);
+  border: 3px solid var(--ink);
+}
+.timeline .role.now::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.timeline .role time {
+  text-align: right;
+}
+
 .foot {
   display: flex;
   justify-content: space-between;
@@ -1570,6 +1615,22 @@ dialog button {
   }
   .painting #tray {
     display: none;
+  }
+  .timeline .role::after {
+    left: 7px;
+    top: 41px;
+    bottom: -24px;
+  }
+  .timeline .role {
+    padding: 20px 0 20px 34px;
+    gap: 6px;
+  }
+  .timeline .role::before {
+    left: 0;
+    top: 24px;
+  }
+  .timeline .role time {
+    text-align: left;
   }
   .subnotes {
     grid-template-columns: 1fr;
