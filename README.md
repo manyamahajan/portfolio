@@ -19,7 +19,6 @@ A plain HTML, CSS and JavaScript site. There is nothing to install or build: ope
 - `js/desk.js` lets objects be dragged and clicked, and turns the gears.
 - `js/paint.js` is the painting.
 - `js/robot.js` is the hidden robot.
-- `js/fan.js` is the fan demo on the Programming page.
 - `js/start.js` runs last and sets everything up.
 
 ## Common edits

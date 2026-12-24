@@ -933,15 +933,16 @@ a.note:hover b {
 .subnotes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin: -12px 0 56px;
+  gap: 20px;
+  margin: -24px 0 48px;
 }
 .subnotes .note {
   position: relative;
   top: auto;
   left: auto;
-  width: auto;
+  width: min(100%, 230px);
   display: block;
+  justify-self: center;
 }
 .crumb {
   font-size: 13px;

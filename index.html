@@ -586,42 +586,19 @@
 
             <!-- More programming: each sticky note opens its own page (further down this file). -->
             <nav class="subnotes" aria-label="More programming">
-              <a class="note" href="#generative" style="--r: -2deg"
+              <a class="note" href="#generative" style="--r: 4deg"
                 ><i class="sprite s-note_y"></i
                 ><span class="txt"><b>Generative Art</b><small>Art made with code</small></span></a
               >
-              <a class="note" href="#gamedev" style="--r: 2.5deg"
+              <a class="note" href="#gamedev" style="--r: -2.5deg"
                 ><i class="sprite s-note_p"></i
                 ><span class="txt"><b>Game Development</b><small>Games I have made</small></span></a
               >
-              <a class="note" href="#datascience" style="--r: -1.5deg"
+              <a class="note" href="#datascience" style="--r: 1.5deg"
                 ><i class="sprite s-note_g"></i
                 ><span class="txt"><b>Data Science</b><small>Working with data</small></span></a
               >
             </nav>
-
-            <section class="demo">
-              <div class="shot">
-                <i class="sprite s-fan_frame"></i><i class="sprite s-fan_blades" id="blades"></i>
-                <div class="lcd" id="lcd" role="status">SMOKE 20 AIR OK</div>
-              </div>
-              <div>
-                <h3>Try Aerovate's fan</h3>
-                <p>
-                  Our air monitor switches a fan on by itself when the air gets bad. Raise the smoke
-                  level and see.
-                </p>
-                <label for="smoke">Smoke level</label
-                ><input type="range" id="smoke" min="0" max="100" value="20" />
-                <pre id="code"><span>int smoke = readSensor();</span>
-<span>if (smoke &gt; SAFE_LIMIT) {</span>
-<span data-on="1">  fanOn();</span>
-<span>} else {</span>
-<span data-on="0">  fanOff();</span>
-<span>}</span></pre>
-                <p class="fine">Simplified for this page. It is not the original code.</p>
-              </div>
-            </section>
 
             <article class="role">
               <time>2025</time>
@@ -1288,7 +1265,6 @@
     <script src="js/desk.js"></script>
     <script src="js/paint.js"></script>
     <script src="js/robot.js"></script>
-    <script src="js/fan.js"></script>
     <script src="js/start.js"></script>
   </body>
 </html>
