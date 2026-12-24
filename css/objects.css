@@ -128,6 +128,14 @@
   aspect-ratio: 277/219;
   background-image: url("../assets/objects/shaving.webp");
 }
+.s-stick_em {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_em.webp");
+}
+.s-stick_em_up {
+  aspect-ratio: 425/425;
+  background-image: url("../assets/objects/stick_em_up.webp");
+}
 .s-stick_gh {
   aspect-ratio: 425/425;
   background-image: url("../assets/objects/stick_gh.webp");

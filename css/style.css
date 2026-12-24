@@ -731,7 +731,7 @@ a.note:hover b {
 .stickers a {
   position: absolute;
   top: calc(8.6 * var(--cm));
-  width: calc(3.8 * var(--cm));
+  width: calc(3.4 * var(--cm));
   pointer-events: auto;
   text-decoration: none;
   color: #fff;
@@ -740,15 +740,19 @@ a.note:hover b {
     scale 0.2s ease-out;
 }
 .stickers a:nth-child(1) {
-  left: calc(6.5 * var(--cm));
+  left: calc(4.35 * var(--cm));
 }
 .stickers a:nth-child(2) {
-  left: calc(10.1 * var(--cm));
+  left: calc(7.6 * var(--cm));
   margin-top: calc(0.12 * var(--cm));
 }
 .stickers a:nth-child(3) {
-  left: calc(13.7 * var(--cm));
+  left: calc(10.85 * var(--cm));
   margin-top: calc(-0.05 * var(--cm));
+}
+.stickers a:nth-child(4) {
+  left: calc(14.1 * var(--cm));
+  margin-top: calc(0.08 * var(--cm));
 }
 .stickers a:hover,
 .stickers a:focus-visible,
@@ -767,28 +771,6 @@ a.note:hover b {
 .stickers a:focus-visible .up,
 .stickers a:active .up {
   opacity: 1;
-}
-.mail {
-  position: absolute;
-  left: 50%;
-  bottom: calc(0.35 * var(--cm));
-  translate: -50% 0;
-  width: calc(12.5 * var(--cm));
-  z-index: 4;
-  text-decoration: none;
-}
-.mail span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  rotate: 3deg;
-  font: 500 max(12px, calc(0.44 * var(--cm)))/1 var(--body);
-  padding-right: 3%;
-}
-.mail:hover span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* ============ inner pages: one sheet of paper on the mat ============ */
@@ -1470,13 +1452,6 @@ dialog button {
   .n3 {
     margin: -9vw 0 0 2vw;
   }
-  .mail {
-    width: 92vw;
-    bottom: 2vw;
-  }
-  .mail span {
-    font-size: max(11px, 3.3vw);
-  }
   .wrap {
     width: 100%;
     padding: 14px 10px 40px;
@@ -1511,7 +1486,7 @@ dialog button {
     left: auto;
     top: auto;
     margin: 0;
-    width: 25vw;
+    width: 21vw;
   }
   .sheet {
     padding: 36px 22px 34px;
@@ -1650,9 +1625,6 @@ dialog button {
   }
   .soon {
     padding: 48px 18px;
-  }
-  .painting .mail {
-    z-index: 3; /* keep the email tape under the paint bar */
   }
   .sheet .part {
     position: relative;

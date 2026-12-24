@@ -3,7 +3,6 @@ const $ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* your details */
 $("[data-name]").forEach((e) => (e.textContent = ME.name));
-$("[data-mail-text]").forEach((e) => (e.textContent = ME.email));
 $("[data-mail]").forEach((e) => {
   e.href = "mailto:" + ME.email;
   if ("show" in e.dataset) e.textContent = ME.email;
