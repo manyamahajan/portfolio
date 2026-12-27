@@ -29,7 +29,7 @@ $(".item", desk).forEach((el) => {
     el.move(e.clientX - from[0], e.clientY - from[1]);
   });
   const drop = () => {
-    if (moved && el.dataset.act === "gear") {
+    if (moved && el.dataset.act === "gear" && !tidy.on()) {
       el.dropped = true;
       mesh(el);
     }
@@ -110,10 +110,12 @@ gears.forEach((g) => {
   g.n = +g.dataset.n;
   g.f = +g.dataset.f;
 });
-const mid = (g) => {
-  const r = g.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: g.offsetWidth * g.f };
-};
+/* worked out from where the gear is going, so it is right even while it glides */
+const mid = (g) => ({
+  x: g.offsetLeft + g.pos[0] + g.offsetWidth / 2,
+  y: g.offsetTop + g.pos[1] + g.offsetHeight / 2,
+  r: g.offsetWidth * g.f,
+});
 const turn = (g, a) => {
   g.a = a;
   g.firstElementChild.style.rotate = a + "deg";
@@ -159,7 +161,7 @@ function spin(first) {
   while (todo.length) {
     const a = todo.pop();
     for (const b of gears)
-      if (!set.has(b) && touching(a, b)) {
+      if (!set.has(b) && !tidy.on() && touching(a, b)) {
         set.set(b, (-set.get(a) * a.n) / b.n);
         todo.push(b);
       }
@@ -168,7 +170,7 @@ function spin(first) {
     T = 3600,
     total = (200 * 28) / first.n;
   let t0;
-  if (set.size === 1) say("Drag me next to another gear", first);
+  if (set.size === 1 && !tidy.on()) say("Drag me next to another gear", first);
   const step = (t) => {
     t0 ??= t;
     const k = Math.min(1, (t - t0) / T),
@@ -179,7 +181,7 @@ function spin(first) {
   spinning = requestAnimationFrame(step);
 }
 function setGears() {
-  if (!desk.offsetParent || gears.some((g) => g.dropped)) return;
+  if (!desk.offsetParent || tidy.on() || gears.some((g) => g.dropped)) return;
   const [b, m, s] = gears;
   b.move(0, 0);
   place(m, b, small() ? 12 : 142);

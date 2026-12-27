@@ -160,6 +160,43 @@ blockquote {
   scale: 1.03;
   z-index: 3;
 }
+/* "Clean up": js/tidy.js gives each loose object a place, a size and a turn */
+.tidied .item:not(.photo, .tin, .s-brush) {
+  rotate: var(--tr, 0deg);
+  scale: var(--ts, 1);
+}
+.item.s-paint_red,
+.item.s-shaving {
+  transition: opacity 0.4s;
+}
+.tidied .item.s-paint_red,
+.tidied .item.s-shaving {
+  opacity: 0; /* wiped off and swept up */
+  pointer-events: none;
+}
+.moving .item:not(.photo, .tin, .s-brush, .s-paint_red, .s-shaving) {
+  transition:
+    translate 0.75s cubic-bezier(0.3, 0.9, 0.3, 1),
+    rotate 0.75s cubic-bezier(0.3, 0.9, 0.3, 1),
+    scale 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.tidy {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% + 2.4 * var(--cm));
+  bottom: calc(0.8 * var(--cm));
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 600 13px/1 var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tidy:hover {
+  background: #26394d;
+}
 #paint {
   position: absolute;
   inset: 0;
@@ -1547,6 +1584,9 @@ dialog button {
     min-height: 0;
     overflow: clip;
     padding-bottom: 107vw;
+  }
+  .tidy {
+    display: none; /* the phone layout has few objects, all clear of the notes */
   }
   .item {
     display: none;

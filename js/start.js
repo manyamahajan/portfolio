@@ -1,6 +1,7 @@
 /* Runs last: sets up the desk and keeps it right when the window or page changes. */
 const settle = () => {
   sizeCanvas();
+  tidy.lay();
   setGears();
 };
 addEventListener("resize", () => {

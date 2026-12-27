@@ -2,7 +2,7 @@
    The four enamel pins, one on each main page (there are none on the desk).
    Click a pin and one simple effect sweeps the whole screen:
      All Might  a ring of air; the page shakes and everything hops
-     Deku       green lightning
+     Deku       green lightning gathers round the pin, then bursts across the page
      Bakugo     one explosion that burns itself out
      Shoto      ice from the left, fire from the right
    The pictures are drawn by the small shader below. LENGTH sets how
@@ -12,7 +12,7 @@
   const pins = document.querySelectorAll(".pin[data-power]");
   if (!pins.length) return;
 
-  const LENGTH = { allmight: 1.7, deku: 2.1, bakugo: 1.9, shoto: 3.6 },
+  const LENGTH = { allmight: 1.7, deku: 2.9, bakugo: 1.9, shoto: 3.6 },
     MODE = { allmight: 0, deku: 1, bakugo: 2, shoto: 3 },
     calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -43,43 +43,82 @@ vec4 air(vec2 p) {
   return over(c, vec3(1.), front * front * .85 * fade);
 }
 
-float sway(float l, float id) {
-  float a = 0., k = 150. * u, f = 1. / (210. * u);
-  for (int i = 0; i < 5; i++) {
-    float x = l * f + id * 7.3, n = floor(x);
-    a += (mix(hash(vec2(n, id)), hash(vec2(n + 1., id)), x - n) - .5) * k; // straight kinks, not curves
-    k *= .5; f *= 2.1;
+/* how far a bolt strays from its straight line at distance l (x), how steeply (y),
+   and without the small kinks (z), which the glow follows so it stays soft.
+   Big bends drift slowly; the small kinks jump about, which is what makes it crackle. */
+vec3 stray(float l, float id) {
+  float a = 0., b = 0., big = 0., k = 170. * u, f = 1. / (260. * u);
+  for (int i = 0; i < 6; i++) {
+    float x = l * f + id * 7.3, n = floor(x), rate = i < 2 ? 2.2 : 15., q = t * rate + id, m = i < 2 ? smoothstep(0., 1., fract(q)) : 0.;
+    float t0 = floor(q) * 3.1 + id, t1 = t0 + 3.1;
+    float v0 = mix(hash(vec2(n, t0)), hash(vec2(n, t1)), m), v1 = mix(hash(vec2(n + 1., t0)), hash(vec2(n + 1., t1)), m);
+    a += (mix(v0, v1, x - n) - .5) * k; b += (v1 - v0) * k * f;
+    if (i == 2) big = a;
+    k *= .5; f *= 2.07;
   }
-  return a * smoothstep(0., 160. * u, l);
+  float g = smoothstep(0., 190. * u, l);
+  return vec3(a, b, big) * g;
 }
-float bolt(vec2 p, vec2 a, float ang, float id, float head, float w) {
-  vec2 dir = vec2(cos(ang), sin(ang)), q = p - a;
-  float l = dot(q, dir), s = dot(q, vec2(-dir.y, dir.x));
-  if (l < 0. || l > head) return 1e4;
-  return abs(s - sway(l, id)) / (w * mix(1., .35, l / max(head, 1.)));
+/* distance to a bolt and to its glow, in bolt widths. It thins and fades towards its tip */
+vec3 bolt(vec2 p, vec2 a, vec2 dir, float id, float len, float w) {
+  vec2 q = p - a; float l = dot(q, dir), s = dot(q, vec2(-dir.y, dir.x));
+  if (l < 0. || l > len || abs(s) > 330. * u) return vec3(1e3, 1e3, 0.);
+  vec3 y = stray(l, id);
+  float thin = w * (1. - .8 * l / len);
+  return vec3(abs(s - y.x) / sqrt(1. + y.y * y.y) / thin, abs(s - y.z) / w, smoothstep(330., 200., abs(s) / u) * smoothstep(0., 90. * u, len - l) * smoothstep(0., 30. * u, l));
+}
+vec2 turn(float a) { return vec2(cos(a), sin(a)); }
+void add(inout float core, inout float glow, vec3 d, float k) {
+  core += smoothstep(1.25, .55, d.x) * k;
+  glow += k * d.z * (.55 / (1. + d.y * d.y * .016) + .5 * exp(-d.x * .22));
 }
 vec4 lightning(vec2 p) {
-  float env = smoothstep(0., .12, t) * smoothstep(2.1, 1.5, t);
-  vec4 c = over(vec4(0), vec3(.0, .07, .06), .62 * env);
-  float core = 0., glow = 0.;
-  for (int s = 0; s < 3; s++) {
-    float fs = float(s), st = t - .12 - fs * .5;
-    if (st < 0. || st > .75) continue;
-    float life = pow(1. - st / .75, 1.6), head = far * 1.2 * smoothstep(0., .09, st);
-    for (int b = 0; b < 3; b++) {
-      float fb = float(b), id = seed + fs * 13. + fb * 5.;
-      float ang = -2.75 + (fb + .2 + .6 * hash(vec2(id, 3.))) * .79;
-      vec2 dir = vec2(cos(ang), sin(ang));
-      float d = bolt(p, org, ang, id, head, 3.2 * u);
-      float l0 = far * (.22 + .25 * hash(vec2(id, 9.)));
-      vec2 fork = org + dir * l0 + vec2(-dir.y, dir.x) * sway(l0, id);
-      float d2 = bolt(p, fork, ang + (hash(vec2(id, 5.)) > .5 ? .55 : -.55), id + 2.7, max(0., head - l0) * .55, 2. * u);
-      core += (smoothstep(1.2, .4, d) + .8 * smoothstep(1.2, .4, d2)) * life;
-      glow += (exp(-d * .16) + .5 * exp(-d2 * .2)) * life;
+  float hit = t - .55, core = 0., glow = 0., d0 = length(p - org);
+  float env = smoothstep(0., .4, t) * smoothstep(2.9, 2.0, t);
+
+  // 1. charge: arcs crawl around the pin and tighten
+  float R = mix(125., 66., smoothstep(0., .55, t)) * u, live = smoothstep(.02, .2, t) * smoothstep(1.7, .7, t);
+  if (d0 < 330. * u) {
+    float an = atan(p.y - org.y, p.x - org.x);
+    for (int i = 0; i < 3; i++) {
+      float fi = float(i), spin = an + t * (i == 1 ? -2.6 : 2.1) + fi * 2.1, r = R * (1. + fi * .24);
+      float part = smoothstep(.15, .75, sin(spin) * .5 + .5);     // only part of each ring is lit
+      float x = (an + 3.1416) * r, wob = stray(x + 400. * u, floor(fi) + 31.).x * .34 * smoothstep(3.14, 2.8, abs(an));
+      add(core, glow, vec3(vec2(abs(d0 - r - wob) / (1.8 * u)), .8), part * live * .8);
     }
   }
-  c = over(c, vec3(.16, .95, .56), clamp(glow * .6, 0., .85));
-  return over(c, vec3(.93, 1., .96), clamp(core, 0., 1.));
+
+  // 2. burst: bolts fan out from the pin across the screen, 3. then crackle and die one by one
+  if (hit > 0.) {
+    vec2 to = res * .5 - org; float aim = atan(to.y, to.x), wide = mix(1.45, 2.5, smoothstep(.55, .1, length(to) / res.x));
+    for (int b = 0; b < 5; b++) {
+      float fb = float(b), id = seed + fb * 5.7, h = hash(vec2(id, 3.));
+      float start = abs(fb - 2.) * .05, st = hit - start; if (st < 0.) continue;
+      float last = 1. + h * .75, k = smoothstep(last, last * .35, st) * (.72 + .28 * hash(vec2(floor(t * 13.), id)));
+      if (k <= 0.) continue;
+      float len = far * 1.15, head = len * smoothstep(0., .16, st);
+      vec2 dir = turn(aim + (fb - 2. + (h - .5) * .5) * .5 * wide);
+      { vec3 d = bolt(p, org, dir, id, len, 4.4 * u); float cut = smoothstep(head, head - 110. * u, dot(p - org, dir)); add(core, glow, d, k * (head >= len * .99 ? 1. : cut)); }
+      for (int f = 0; f < 3; f++) {
+        float ff = float(f), jd = id + 1.9 + ff * 2.3, l0 = far * (.14 + .2 * ff + .1 * hash(vec2(jd, 8.)));
+        if (head < l0) continue;
+        vec2 n = vec2(-dir.y, dir.x), at = org + dir * l0 + n * stray(l0, id).x;
+        float side = mod(ff + fb, 2.) * 2. - 1., fl = far * (.42 - .08 * ff) * smoothstep(0., .12, st - .16 * l0 / len);
+        vec2 fd = turn(atan(dir.y, dir.x) + side * (.45 + .3 * hash(vec2(jd, 4.))));
+        if (fl > 1.) add(core, glow, bolt(p, at, fd, jd, fl, 2.7 * u), k * .75);
+      }
+    }
+    // the moment it lets go: one soft swell of light
+    glow += 1.5 * exp(-hit * 6.) * exp(-d0 / (far * .32));
+  }
+  glow = 1. - exp(-glow * .85); core = min(core, 1.);
+
+  // the page goes dark, except where the bolts light it
+  float dark = .68 * env * (1. - .55 * glow);
+  vec4 c = vec4(vec3(.0, .045, .05) * dark, dark);
+  c.rgb += vec3(.05, .80, .42) * glow * .62; c.a = max(c.a, glow * .42);
+  c = over(c, vec3(.90, 1., .94), core);
+  return vec4(min(c.rgb, 1.), min(c.a, 1.));
 }
 
 float billow(vec2 p) { // round, cloud-like lumps
@@ -246,6 +285,7 @@ void main() {
       shake(sheet, 26, 1150, 220);
       hop(sheet, o, far);
     }
+    if (power === "deku") shake(sheet, 9, 600, 550);
     if (power === "bakugo") shake(sheet, 12, 700, 40);
 
     const page = location.hash,
