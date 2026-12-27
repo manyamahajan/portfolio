@@ -1,4 +1,10 @@
-/* The two typefaces, stored in assets/fonts. Both are free and open source. */
+/* The typefaces, stored in assets/fonts. All are free and open source. */
+/* Knewave: the brush lettering on the GO BEYOND! note */
+@font-face {
+  font-family: "Knewave";
+  font-display: swap;
+  src: url("../assets/fonts/knewave.woff2") format("woff2");
+}
 @font-face {
   font-family: "IBM Plex Mono";
   font-weight: 400;

@@ -870,8 +870,8 @@ a.note:hover b {
 .beyond .say {
   position: relative;
   width: 100%;
-  font: 800 19cqw/0.92 var(--display);
-  letter-spacing: -0.03em;
+  font: 20cqw/0.95 "Knewave", var(--display);
+  filter: url(#drybrush);
   text-align: center;
   padding: 0 6%;
 }
