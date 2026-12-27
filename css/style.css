@@ -23,6 +23,12 @@
   --edge: 20px;
   --u: calc(var(--cm) * 1.9);
 }
+/* on a tablet, measure only the part of the screen the browser's bars leave free */
+@supports (height: 100svh) {
+  :root {
+    --cm: max(25px, min(100vw / 42.4, 100svh / 26.5));
+  }
+}
 * {
   box-sizing: border-box;
 }
