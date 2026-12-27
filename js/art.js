@@ -3,23 +3,24 @@
 $(".art").forEach((art) => {
   const page = art.closest(".page"),
     view = art.querySelector(".art-view"),
-    form = art.querySelector("form"),
-    seed = form.elements.seed;
-  let frame = null;
+    form = art.querySelector("form");
+  const another = () => 1 + Math.floor(Math.random() * 99999);
+  let frame = null,
+    seed = another(); // which picture is showing, so the controls change it and do not replace it
 
   const send = () => {
-    const next = {};
+    const next = { seed };
     for (const el of form.elements) {
       if (!el.name || (el.type === "radio" && !el.checked)) continue;
       next[el.name] = +el.value;
       const shown = el.parentElement.querySelector("output");
-      if (shown) shown.textContent = el.dataset.words && next[el.name] === 0 ? el.dataset.words : el.value + (el.dataset.unit || "");
+      if (shown) shown.textContent = el.value + (el.dataset.unit || "");
     }
     if ("density" in next) next.density /= 100;
     frame?.contentWindow.change?.(next);
   };
-  const newSeed = () => {
-    seed.value = 1 + Math.floor(Math.random() * 99999);
+  const newPicture = () => {
+    seed = another();
     send();
   };
 
@@ -41,24 +42,21 @@ $(".art").forEach((art) => {
 
   form.addEventListener("input", send);
   form.addEventListener("submit", (e) => e.preventDefault());
-  view.addEventListener("click", newSeed);
-  art.querySelector('[data-do="new"]').addEventListener("click", newSeed);
+  view.addEventListener("click", newPicture);
+  art.querySelector('[data-do="new"]').addEventListener("click", newPicture);
   art.querySelector('[data-do="reset"]').addEventListener("click", () => {
-    const keep = seed.value;
     form.reset();
-    seed.value = keep;
     send();
   });
   art.querySelector('[data-do="save"]').addEventListener("click", () => {
     frame?.contentDocument.querySelector("canvas")?.toBlob((blob) => {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${art.dataset.sketch}-${seed.value}.png`;
+      a.download = `${art.dataset.sketch}-${seed}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
   });
   addEventListener("hashchange", start);
-  seed.value = 1 + Math.floor(Math.random() * 99999);
   start();
 });

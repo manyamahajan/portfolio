@@ -1,11 +1,10 @@
 /* The shapes sketch as it runs on the Generative Art page.
    Same drawing as shapes-original.js, plus settings the page's controls can change. */
 var settings = {
-  seed: 1, // the same seed always gives the same picture
-  palette: -1, // which palette below, or -1 to let the seed choose
+  seed: 1, // which picture: the page sends a new number for each new picture
+  palette: -1, // which palette below, or -1 to let chance choose
   density: 0.85, // how many spots get a shape: 0.85 is the original
   grid: 5, // spots across and down
-  speed: 0, // how many shapes change each second: 0 stands still
 };
 const palettes = [
   ["#14041f", "#f21fc4", "#19a9f2", "#ff8a1f"],
@@ -14,12 +13,12 @@ const palettes = [
 ];
 const types = ["square", "circle", "triangle", "cross", "quarter"];
 let spots = [],
-  seedPalette = 0,
-  nextChange = 0;
+  seedPalette = 0;
 
 function setup() {
   createCanvas(700, 700);
   noStroke();
+  noLoop();
   restart();
 }
 
@@ -30,7 +29,6 @@ function pick() {
     type: random(types),
     r: random(), // one number, decides solid, see-through or empty
     turn: random([0, 1, 2, 3]),
-    born: -1000,
   };
 }
 function restart() {
@@ -46,22 +44,10 @@ function change(next) {
   const fresh = next.seed !== settings.seed || next.grid !== settings.grid;
   Object.assign(settings, next);
   if (fresh) restart();
-  if (settings.speed > 0) loop();
-  else {
-    spots.forEach((s) => (s.born = -1000)); // finish any shape that is still growing
-    noLoop();
-    redraw();
-  }
+  else redraw();
 }
 
 function draw() {
-  if (settings.speed > 0 && millis() > nextChange) {
-    const spot = pick();
-    spot.born = millis();
-    spots[floor(random(spots.length))] = spot;
-    nextChange = millis() + 1000 / settings.speed;
-  }
-
   const colors = palettes[settings.palette < 0 ? seedPalette : settings.palette];
   background(colors[0]); // the first color is the background
 
@@ -80,12 +66,10 @@ function draw() {
 
 function drawShape(x, y, spot) {
   const size = 450 / settings.grid,
-    age = min(1, (millis() - spot.born) / 350), // a new shape grows into place
-    grow = 1 - (1 - age) ** 3,
     type = spot.type;
   push();
   translate(125 + (x + 0.5) * size, 125 + (y + 0.5) * size); // move to the middle of the spot
-  scale(size * max(grow, 0.001)); // now 1 = one full shape
+  scale(size); // now 1 = one full shape
   rotate(spot.turn * HALF_PI);
 
   if (type === "square") rect(-0.5, -0.5, 1, 1);

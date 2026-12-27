@@ -1220,21 +1220,6 @@ a.note:hover b {
   accent-color: var(--ink);
   cursor: pointer;
 }
-.seed {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.seed input {
-  width: 112px;
-  height: 40px;
-  padding: 0 10px;
-  border: 1px solid var(--soft);
-  border-radius: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 400 16px/1 var(--body);
-}
 .art-do {
   display: flex;
   flex-wrap: wrap;
