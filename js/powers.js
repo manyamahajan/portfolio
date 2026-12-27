@@ -1,5 +1,5 @@
 /* ============================================================
-   The four enamel pins next to the GO BEYOND! note.
+   The four enamel pins, one on each main page (there are none on the desk).
    Click a pin and one simple effect sweeps the whole screen:
      All Might  a ring of air; the page shakes and everything hops
      Deku       green lightning
@@ -9,9 +9,8 @@
    long each one lasts, in seconds.
    ============================================================ */
 (() => {
-  const desk = document.getElementById("desk"),
-    pins = document.querySelectorAll(".pin[data-power]");
-  if (!desk || !pins.length) return;
+  const pins = document.querySelectorAll(".pin[data-power]");
+  if (!pins.length) return;
 
   const LENGTH = { allmight: 1.7, deku: 2.1, bakugo: 1.9, shoto: 3.6 },
     MODE = { allmight: 0, deku: 1, bakugo: 2, shoto: 3 },
@@ -180,11 +179,11 @@ void main() {
     return [r.left + r.width / 2, r.top + r.height / 2];
   };
 
-  /* a jolt that rings out smoothly. It moves top/left so nothing fixed inside the desk jumps */
-  function shake(px, ms, delay = 0) {
+  /* a jolt that rings out smoothly. It moves top/left so nothing fixed inside the page jumps */
+  function shake(sheet, px, ms, delay = 0) {
     if (calm) return;
     const n = 40;
-    desk.animate(
+    sheet.animate(
       Array.from({ length: n + 1 }, (_, i) => {
         const s = i / n,
           k = px * (1 - s) ** 2.2;
@@ -194,13 +193,14 @@ void main() {
     );
   }
 
-  /* everything on the desk hops as the ring of air passes under it */
-  function hop([ox, oy], far) {
+  /* everything loose on the page hops as the ring of air passes under it */
+  function hop(sheet, [ox, oy], far) {
     if (calm) return;
-    for (const el of desk.querySelectorAll(".item, .centre .note, .stickers a, .beyond, .pin")) {
+    for (const el of sheet.querySelectorAll(".tabs a, .prop, .part, .memo, .snap, .note, .piece, .role, .soon, .pin")) {
       const [x, y] = centreOf(el),
         d = Math.hypot(x - ox, y - oy) || 1,
-        push = 26 * (1 - (0.6 * d) / far),
+        k0 = Math.min(1, d / far), // things off the screen count as at its edge
+        push = 26 * (1 - 0.6 * k0),
         now = getComputedStyle(el).translate,
         [bx = "0px", by = "0px"] = now === "none" ? [] : now.split(" "),
         to = (k, up) =>
@@ -213,7 +213,7 @@ void main() {
           { translate: to(0.3, 5), offset: 0.76, easing: "ease-in-out" },
           { translate: to(0, 0) },
         ],
-        { duration: 760, delay: 240 + (d / far) * 300 },
+        { duration: 760, delay: 240 + k0 * 300 },
       );
     }
   }
@@ -227,6 +227,7 @@ void main() {
       W = innerWidth,
       H = innerHeight,
       s = Math.min(1.5, devicePixelRatio || 1),
+      sheet = pin.closest(".wrap"),
       o = centreOf(pin),
       far = Math.hypot(Math.max(o[0], W - o[0]), Math.max(o[1], H - o[1]));
     if (gl) {
@@ -242,15 +243,16 @@ void main() {
       fx.classList.add("on");
     }
     if (power === "allmight") {
-      shake(26, 1150, 220);
-      hop(o, far);
+      shake(sheet, 26, 1150, 220);
+      hop(sheet, o, far);
     }
-    if (power === "bakugo") shake(12, 700, 40);
+    if (power === "bakugo") shake(sheet, 12, 700, 40);
 
-    const t0 = performance.now();
+    const page = location.hash,
+      t0 = performance.now();
     const step = (now) => {
       const t = Math.max(0, (now - t0) / 1000);
-      if (t < LENGTH[power]) {
+      if (t < LENGTH[power] && location.hash === page) {
         if (gl) {
           gl.uniform1f(at("t"), t);
           gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -102,10 +102,7 @@ bar.addEventListener("click", (e) => {
   if (d === "down") hold(null);
 });
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (colour) hold(null);
-    $(".photo.open").forEach((p) => acts.photo(p));
-  }
+  if (e.key === "Escape" && colour) hold(null);
 });
 const follow = (e) => {
   if (!colour || !desk.offsetParent) return;

@@ -92,15 +92,8 @@ const acts = {
     }
     say("That is Morse code for HI", el, t + 1500);
   },
-  photo(el) {
-    el.classList.toggle("open");
-    tip.classList.remove("on");
-    el.setAttribute(
-      "aria-label",
-      el.classList.contains("open")
-        ? document.querySelector(".photo .back").textContent.trim()
-        : "Flip the photo to read about me",
-    );
+  photo() {
+    location.hash = "about";
   },
   gear(el) {
     spin(el);

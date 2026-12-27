@@ -618,55 +618,43 @@ blockquote {
   width: 76%;
   translate: -50% -52%;
 }
+.photo {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 .photo .card {
+  display: block;
   position: relative;
   rotate: 5deg;
-  transform-style: preserve-3d;
   transition:
-    transform 0.55s ease,
-    scale 0.55s ease;
-  transform-origin: 50% 50%;
+    rotate 0.25s ease-out,
+    scale 0.25s ease-out;
 }
-.photo.open {
-  z-index: 7;
+.photo:hover .card,
+.photo:focus-visible .card {
+  rotate: 2deg;
+  scale: 1.04;
 }
-.photo.open .card {
-  transform: rotateY(180deg);
-  scale: 1.5;
-}
-.photo.open .card {
-  transform-origin: 50% 50%;
-}
-.photo .front,
-.photo .back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.photo .back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
-  font-size: calc(0.31 * var(--cm));
-  line-height: 1.5;
-  padding: calc(0.4 * var(--cm)) !important;
-}
-.photo .back b {
-  font: 800 calc(0.55 * var(--cm))/1.1 var(--display);
-  letter-spacing: -0.03em;
-}
-.photo .back p {
-  margin-top: 0.6em;
-}
-.photo .front,
-.photo .back {
-  padding: calc(0.3 * var(--cm)) calc(0.3 * var(--cm)) calc(1.1 * var(--cm));
+.photo .card,
+.snap {
+  padding: calc(0.3 * var(--cm)) calc(0.3 * var(--cm)) 0;
   background: #fbfaf6;
   box-shadow:
     0 0 1px rgba(0, 0, 0, 0.4),
     2px 3px 4px rgba(4, 14, 32, 0.35),
     9px 13px 22px rgba(4, 14, 32, 0.34);
 }
-.photo #me {
+.photo b {
+  display: grid;
+  place-items: center;
+  height: calc(1.15 * var(--cm));
+  font: 800 calc(0.375 * var(--cm))/1 var(--display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.me {
   aspect-ratio: 1;
   background: #c9d0d7 center/cover;
   display: grid;
@@ -675,6 +663,29 @@ blockquote {
   font-size: calc(0.36 * var(--cm));
   line-height: 1.4;
   text-align: center;
+}
+/* the same photo on the About me page */
+.snap {
+  position: relative;
+  width: 290px;
+  margin: 6px 0 0 -14px;
+  padding: 15px 15px 52px;
+  rotate: 3deg;
+}
+.snap .s-strip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 62%;
+  translate: -50% -52%;
+}
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.find a:not([href]) {
+  display: none; /* a link that is still empty in js/config.js */
 }
 
 .centre {
@@ -824,7 +835,7 @@ a.note:hover b {
   opacity: 1;
 }
 
-/* ============ the GO BEYOND! note and the enamel pins ============ */
+/* ============ the GO BEYOND! note, and the enamel pins on the inner pages ============ */
 .beyond {
   position: absolute;
   z-index: 4;
@@ -867,11 +878,8 @@ a.note:hover b {
 .pin {
   position: absolute;
   z-index: 4;
-  left: calc(50% + var(--px) * var(--cm));
-  bottom: calc(var(--py) * var(--cm));
-  width: calc(3.5 * var(--cm));
+  width: 138px;
   aspect-ratio: 1;
-  translate: -50% 0;
   rotate: var(--pr);
   padding: 0;
   border: 0;
@@ -1059,6 +1067,10 @@ a.note:hover b {
   width: min(100%, 230px);
   display: block;
   justify-self: center;
+}
+.subnotes.four {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 20px;
 }
 .crumb {
   font-size: 13px;
@@ -1612,10 +1624,33 @@ dialog button {
     width: 30vw;
     bottom: 1.5vw;
   }
+  /* on a phone a pin sits between two sections, --mx across the paper */
   .pin {
-    left: calc(50% + var(--mx) * 1vw);
-    bottom: calc(var(--py) * 3vw + 1vw);
-    width: 17vw;
+    display: block;
+    position: relative;
+    inset: auto !important;
+    width: 116px;
+    margin: 8px 0 20px var(--mx);
+  }
+  .snap {
+    width: min(240px, 64vw);
+    margin: 34px 0 0 8px;
+  }
+  .subnotes.four {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .subnotes.four .note {
+    width: 100%;
+    margin: 0;
+  }
+  .subnotes.four b {
+    font-size: 4.3vw;
+  }
+  .subnotes.four small {
+    font-size: 3vw;
+    line-height: 1.4;
   }
   .stickers {
     display: flex;
@@ -1705,11 +1740,15 @@ dialog button {
     left: var(--mx);
   }
   .photo.item.m {
-    width: calc(5.3 * var(--cm));
+    width: 34vw;
   }
-  .photo.open .card {
-    scale: 2.5;
-    translate: -22vw 0;
+  .photo b {
+    height: 11vw;
+    font-size: 3.1vw;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    padding: 0 2vw;
   }
   .paintbar {
     position: fixed;

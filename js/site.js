@@ -8,9 +8,10 @@ $("[data-mail]").forEach((e) => {
   if ("show" in e.dataset) e.textContent = ME.email;
 });
 if (ME.photo) {
-  const m = document.getElementById("me");
-  m.textContent = "";
-  m.style.backgroundImage = `url("${ME.photo}")`;
+  $(".me").forEach((m) => {
+    m.textContent = "";
+    m.style.backgroundImage = `url("${ME.photo}")`;
+  });
 }
 
 /* stickers: links come from config.js; an empty one stays a plain sticker */
@@ -26,6 +27,7 @@ $("[data-link]").forEach((a) => {
 /* pages: yoursite.com/#robotics and so on */
 const names = {
   home: "portfolio",
+  about: "About me",
   robotics: "Robotics",
   programming: "Programming",
   generative: "Generative Art",

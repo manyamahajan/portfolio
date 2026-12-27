@@ -60,20 +60,8 @@
               <feComposite in="frayed" in2="holes" operator="in" />
             </filter>
           </svg>
-          <!-- the GO BEYOND! note, and four enamel pins: click a pin for its power (js/powers.js) -->
+          <!-- the GO BEYOND! note -->
           <div class="beyond" id="beyond"><span class="say">GO BEYOND!</span></div>
-          <button class="pin" type="button" data-power="allmight" aria-label="All Might's fist pin: click it" title="All Might's fist" style="--px: -7.1; --py: 0.55; --pr: -9deg; --mx: -40">
-            <img src="assets/objects/pin_allmight.webp" alt="" width="480" height="480" draggable="false" />
-          </button>
-          <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook pin: click it" title="Deku's hero notebook" style="--px: -3.85; --py: 0.3; --pr: 6deg; --mx: -23.5">
-            <img src="assets/objects/pin_deku.webp" alt="" width="480" height="480" draggable="false" />
-          </button>
-          <button class="pin" type="button" data-power="bakugo" aria-label="Bakugo's grenade gauntlet pin: click it" title="Bakugo's grenade gauntlet" style="--px: 3.95; --py: 0.35; --pr: -5deg; --mx: 23.5">
-            <img src="assets/objects/pin_bakugo.webp" alt="" width="480" height="480" draggable="false" />
-          </button>
-          <button class="pin" type="button" data-power="shoto" aria-label="Shoto's ice and fire pin: click it" title="Shoto's ice and fire" style="--px: 7.1; --py: 0.6; --pr: 8deg; --mx: 40">
-            <img src="assets/objects/pin_shoto.webp" alt="" width="480" height="480" draggable="false" />
-          </button>
           <!-- paint -->
           <i class="item sprite s-paint_red" style="--x: 7.6; --y: 0.1; --w: 9.6"></i>
           <i class="item sprite s-tube_red" style="--x: 0.3; --y: 0.3; --w: 9.4"></i>
@@ -85,31 +73,19 @@
           <i class="item sprite s-pencil c" style="--x: -5.6; --y: -0.3; --w: 10.8"></i>
           <i class="item sprite s-shaving c" style="--x: -13; --y: 10.9; --w: 3.8"></i>
           <i class="item sprite s-ruler b" style="--x: -5.2; --y: 2.6; --w: 16"></i>
-          <div
+          <a
             class="item photo c mid m"
-            role="button"
-            tabindex="0"
-            aria-label="Flip the photo to read about me"
+            href="#about"
+            draggable="false"
             data-act="photo"
-            data-tip="Click to flip"
-            style="--x: 5.9; --y: -6.2; --mx: 70vw; --my: 203vw"
+            style="--x: 5.9; --y: -6.2; --mx: 62vw; --my: 203vw"
           >
-            <div class="card">
-              <div class="front">
-                <i class="sprite s-strip"></i>
-                <div id="me">your photo</div>
-              </div>
-              <!-- EDIT: the short bio on the back of the photo -->
-              <div class="back">
-                <b>Hi, I'm Manya.</b>
-                <p>
-                  I go to Strawberry Fields High School in Chandigarh. In 2026 our VEX V5 team made
-                  it to the World Championship. I build, I design, and I run more events than is
-                  sensible.
-                </p>
-              </div>
-            </div>
-          </div>
+            <span class="card">
+              <i class="sprite s-strip"></i>
+              <span class="me" role="img" aria-label="Manya">your photo</span>
+              <b>Click to know about me</b>
+            </span>
+          </a>
           <i class="item sprite s-tape" style="--x: 0.9; --y: 9.3; --w: 7"></i>
           <i class="item sprite s-knife b" style="--x: 3.6; --y: -0.9; --w: 12.6"></i>
           <!-- robot parts -->
@@ -189,8 +165,8 @@
           >
             <i class="sprite s-gearL_sm spin"></i><i class="sheen"></i>
           </div>
-          <i class="item sprite s-bolt b c" style="--x: -12.5; --y: 0.4; --w: 3.6"></i>
-          <i class="item sprite s-nut b c" style="--x: 9; --y: 0.7; --w: 1.6"></i>
+          <i class="item sprite s-bolt b c" style="--x: -8.8; --y: 0.6; --w: 4"></i>
+          <i class="item sprite s-nut b c" style="--x: -5.6; --y: 0.5; --w: 2.1"></i>
           <!-- colour -->
           <i
             class="item sprite s-brush r b m"
@@ -357,6 +333,70 @@
                 ></a
               >
             </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     ABOUT ME (opened from the photo on the desk). EDIT: the words below are yours to change.
+     ===================================================================== -->
+      <section class="page" id="p-about" aria-label="About me" style="--accent: var(--flag-robotics)">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Sections">
+            <a class="home" href="#home"><span>Desk</span></a>
+            <a href="#robotics" style="--t: var(--flag-robotics)"><span>Robotics</span></a>
+            <a href="#programming" style="--t: var(--flag-programming)"
+              ><span>Programming</span></a
+            >
+            <a href="#design" style="--t: var(--flag-design)"
+              ><span><b class="long">Graphic </b>Design</span></a
+            >
+            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
+          </nav>
+          <div class="sheet">
+            <header class="head">
+              <div>
+                <h2 tabindex="-1">About me</h2>
+                <p>
+                  Hi, I'm Manya. I go to Strawberry Fields High School in Chandigarh. In 2026 our
+                  VEX V5 team made it to the World Championship.
+                </p>
+                <p>I build, I design, and I run more events than is sensible.</p>
+                <p class="find">
+                  <a class="go" data-link="github">GitHub</a>
+                  <a class="go" data-link="linkedin">LinkedIn</a>
+                  <a class="go" data-link="substack">Substack</a>
+                </p>
+              </div>
+              <div class="snap">
+                <i class="sprite s-strip"></i>
+                <span class="me" role="img" aria-label="Manya">your photo</span>
+              </div>
+            </header>
+            <h3>What I do</h3>
+            <nav class="subnotes four" aria-label="What I do">
+              <a class="note" href="#robotics" style="--r: 4deg"
+                ><i class="sprite s-note_y"></i
+                ><span class="txt"><b>Robotics</b><small>Machines I have built, wired and programmed</small></span></a
+              >
+              <a class="note" href="#programming" style="--r: -3deg"
+                ><i class="sprite s-note_l"></i
+                ><span class="txt"><b>Programming</b><small>Code that runs on real hardware</small></span></a
+              >
+              <a class="note" href="#design" style="--r: -2.5deg"
+                ><i class="sprite s-note_p"></i
+                ><span class="txt"><b>Graphic Design</b><small>Covers, posters and event design</small></span></a
+              >
+              <a class="note" href="#leadership" style="--r: 1.5deg"
+                ><i class="sprite s-note_g"></i
+                ><span class="txt"><b>Leadership</b><small>Teams I have run and what we got done</small></span></a
+              >
+            </nav>
+            <footer class="foot">
+              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
+                >manyamahajan2008@gmail.com</a
+              ><a class="go" href="#home">Back to the desk</a>
+            </footer>
           </div>
         </div>
       </section>
@@ -558,6 +598,9 @@
                 <li>Engineering notebooks</li>
               </ul>
             </section>
+            <button class="pin" type="button" data-power="bakugo" aria-label="Bakugo's grenade, an enamel pin: click it" style="left: -66px; top: 1230px; --pr: -8deg; --mx: 62%">
+              <img src="assets/objects/pin_bakugo.webp" alt="" width="480" height="480" draggable="false" />
+            </button>
             <footer class="foot">
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
@@ -708,6 +751,9 @@
                 <li>Sensor calibration</li>
               </ul>
             </section>
+            <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook, an enamel pin: click it" style="left: -62px; top: 1010px; --pr: -6deg; --mx: 8%">
+              <img src="assets/objects/pin_deku.webp" alt="" width="480" height="480" draggable="false" />
+            </button>
             <footer class="foot">
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
@@ -908,6 +954,9 @@
                 </div>
               </aside>
             </header>
+            <button class="pin" type="button" data-power="shoto" aria-label="Shoto's ice and fire, an enamel pin: click it" style="left: -64px; top: 170px; --pr: -7deg; --mx: 60%">
+              <img src="assets/objects/pin_shoto.webp" alt="" width="480" height="480" draggable="false" />
+            </button>
           </div>
           <div class="gallery">
             <figure class="piece" style="--r: -2.4deg; --drop: 0px">
@@ -1260,6 +1309,9 @@
                 </div>
               </article>
             </div>
+            <button class="pin" type="button" data-power="allmight" aria-label="All Might's fist, an enamel pin: click it" style="right: -62px; top: 1130px; --pr: 9deg; --mx: 60%">
+              <img src="assets/objects/pin_allmight.webp" alt="" width="480" height="480" draggable="false" />
+            </button>
             <footer class="foot">
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
