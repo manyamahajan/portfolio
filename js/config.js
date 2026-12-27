@@ -10,5 +10,5 @@ const ME = {
   // While a link is empty, its sticker shows but can't be clicked.
   github: "https://github.com/manyamahajan",
   linkedin: "",
-  substack: "",
+  substack: "https://coolshitexplained.substack.com/",
 };
