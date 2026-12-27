@@ -1120,6 +1120,156 @@ a.note:hover b {
   color: var(--soft);
   margin-bottom: 18px;
 }
+/* Generative Art: a live sketch with its controls beside it */
+.art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 36px 48px;
+  align-items: start;
+}
+.art-view {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #e6e8ea;
+  box-shadow:
+    0 0 1px rgba(0, 0, 0, 0.5),
+    3px 5px 14px rgba(4, 14, 32, 0.28);
+  cursor: pointer;
+}
+.art-view iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none; /* clicks go to the button, so scrolling past never changes the picture */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.art.ready iframe {
+  opacity: 1;
+}
+.art-side p {
+  margin: 12px 0 24px;
+}
+.art form {
+  display: grid;
+  gap: 16px;
+}
+.art fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.art legend,
+.art label > span:first-child {
+  font-weight: 600;
+}
+.art legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+.art fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+.art fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.art fieldset span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  font-size: 13px;
+}
+.art fieldset i {
+  flex: 1;
+  height: 100%;
+}
+.art fieldset input:checked + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.art fieldset input:focus-visible + span {
+  outline: 3px solid var(--mat);
+  outline-offset: 2px;
+}
+.slide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.slide input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.seed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.seed input {
+  width: 112px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--soft);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1 var(--body);
+}
+.art-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.art-do button {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 600 13px/1 var(--body);
+  cursor: pointer;
+}
+.art-do button:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+.art-do button:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.art details {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.art summary {
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.art details p {
+  margin: 4px 0 14px;
+}
 .soon {
   display: grid;
   place-items: center;
@@ -1590,6 +1740,10 @@ dialog button {
     min-height: 0;
     overflow: clip;
     padding-bottom: 107vw;
+  }
+  .art {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
   }
   .tidy {
     display: none; /* the phone layout has few objects, all clear of the notes */

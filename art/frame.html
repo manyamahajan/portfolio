@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sketch</title>
+    <!-- runs one sketch by itself, so its code cannot clash with the rest of the site.
+         frame.html?shapes runs shapes.js -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+      }
+    </style>
+    <script src="p5.min.js"></script>
+    <script>
+      const file = location.search.slice(1).split("&")[0].replace(/[^a-z0-9-]/g, "");
+      document.write('<script src="' + file + ".js" + location.search.replace(/^[^&]*&?/, "?") + '"><\/script>');
+    </script>
+  </head>
+  <body></body>
+</html>
