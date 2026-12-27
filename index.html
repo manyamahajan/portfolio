@@ -59,82 +59,20 @@
               <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3.5" result="holes" />
               <feComposite in="frayed" in2="holes" operator="in" />
             </filter>
-            <!-- the gold metal of the enamel pins -->
-            <linearGradient id="pin-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff4c2" />
-              <stop offset="0.35" stop-color="#e2b23c" />
-              <stop offset="0.7" stop-color="#a5741a" />
-              <stop offset="1" stop-color="#f3d27a" />
-            </linearGradient>
           </svg>
           <!-- the GO BEYOND! note, and four enamel pins: click a pin for its power (js/powers.js) -->
           <div class="beyond" id="beyond"><span class="say">GO BEYOND!</span></div>
-          <button class="pin" type="button" data-power="allmight" aria-label="All Might's fist pin: click it" title="All Might's fist" style="--px: -6.7; --py: 0.8; --pr: -9deg; --mx: -38">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M56.2 2.4 L63.7 16.7 L79.2 11.9 L78.5 28.1 L94.3 31.6 L85.7 45.3 L97.6 56.2 L83.3 63.7 L88.1 79.2 L71.9 78.5 L68.4 94.3 L54.7 85.7 L43.8 97.6 L36.3 83.3 L20.8 88.1 L21.5 71.9 L5.7 68.4 L14.3 54.7 L2.4 43.8 L16.7 36.3 L11.9 20.8 L28.1 21.5 L31.6 5.7 L45.3 14.3Z" fill="#ffd23f" stroke="#d8322b" stroke-width="2.4" stroke-linejoin="round" />
-              <rect x="31" y="70" width="38" height="22" rx="4" fill="#2b4fb5" />
-              <rect x="31" y="77" width="38" height="7" fill="#d8322b" />
-              <rect x="31" y="70" width="38" height="22" rx="4" fill="none" stroke="url(#pin-gold)" stroke-width="3" />
-              <rect x="24" y="24" width="52" height="50" rx="13" fill="#f3c79b" stroke="url(#pin-gold)" stroke-width="3.6" />
-              <path d="M37 25 V46 M50 25 V46 M63 25 V46" stroke="url(#pin-gold)" stroke-width="2.6" />
-              <g fill="#fff" opacity="0.45"><ellipse cx="30.5" cy="31" rx="3" ry="2" /><ellipse cx="43.5" cy="31" rx="3" ry="2" /><ellipse cx="56.5" cy="31" rx="3" ry="2" /><ellipse cx="69" cy="31" rx="3" ry="2" /></g>
-              <rect x="21" y="47" width="40" height="17" rx="8.5" fill="#f8d4ae" stroke="url(#pin-gold)" stroke-width="3" />
-              <path d="M27 51 H45" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.5" />
-            </svg>
+          <button class="pin" type="button" data-power="allmight" aria-label="All Might's fist pin: click it" title="All Might's fist" style="--px: -7.1; --py: 0.55; --pr: -9deg; --mx: -40">
+            <img src="assets/objects/pin_allmight.webp" alt="" width="480" height="480" draggable="false" />
           </button>
-          <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook pin: click it" title="Deku's hero notebook" style="--px: -3.7; --py: 0.45; --pr: 6deg; --mx: -22.5">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <g transform="rotate(-7 50 50)">
-                <rect x="19" y="9" width="64" height="82" rx="7" fill="url(#pin-gold)" />
-                <rect x="24" y="14" width="54" height="72" rx="3" fill="#dccb9c" />
-                <path d="M58 14 H78 V38 Q72 34 70 28 Q63 30 62 22 Q58 21 58 14Z" fill="#5b3a1d" />
-                <path d="M24 68 Q30 64 33 70 Q38 66 42 72 Q46 70 46 86 H24Z" fill="#6e4725" />
-                <rect x="24" y="14" width="9" height="72" fill="#2f9e6b" />
-                <rect x="39" y="36" width="33" height="25" rx="2" fill="#fbf6e9" stroke="#1d3b2c" stroke-width="1.6" />
-                <text x="55.5" y="47" text-anchor="middle" font-family="Knewave, sans-serif" font-size="8.5" fill="#1d3b2c">HERO</text>
-                <text x="55.5" y="57" text-anchor="middle" font-family="Knewave, sans-serif" font-size="8.5" fill="#2f9e6b">No.13</text>
-                <rect x="24" y="14" width="54" height="72" rx="3" fill="none" stroke="url(#pin-gold)" stroke-width="2" />
-                <g fill="none" stroke="url(#pin-gold)" stroke-width="3">
-                  <circle cx="22" cy="24" r="4" /><circle cx="22" cy="38" r="4" /><circle cx="22" cy="52" r="4" /><circle cx="22" cy="66" r="4" /><circle cx="22" cy="80" r="4" />
-                </g>
-                <path d="M36 18 H44 L38 50 H33Z" fill="#fff" opacity="0.28" />
-              </g>
-            </svg>
+          <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook pin: click it" title="Deku's hero notebook" style="--px: -3.85; --py: 0.3; --pr: 6deg; --mx: -23.5">
+            <img src="assets/objects/pin_deku.webp" alt="" width="480" height="480" draggable="false" />
           </button>
-          <button class="pin" type="button" data-power="bakugo" aria-label="Bakugo's grenade gauntlet pin: click it" title="Bakugo's grenade gauntlet" style="--px: 3.75; --py: 0.55; --pr: -5deg; --mx: 22.5">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M50.0 7.0 L59.3 22.3 L75.4 14.5 L74.9 32.4 L92.8 34.5 L82.7 49.3 L96.5 60.7 L80.0 67.7 L85.5 84.8 L67.8 81.8 L63.2 99.1 L50.0 87.0 L36.8 99.1 L32.2 81.8 L14.5 84.8 L20.0 67.7 L3.5 60.7 L17.3 49.3 L7.2 34.5 L25.1 32.4 L24.6 14.5 L40.7 22.3Z" fill="#ffb21f" stroke="#e0541a" stroke-width="2" stroke-linejoin="round" />
-              <clipPath id="pin-bk-clip"><rect x="31" y="35" width="38" height="52" rx="17" /></clipPath>
-              <rect x="26" y="30" width="48" height="62" rx="21" fill="url(#pin-gold)" />
-              <g clip-path="url(#pin-bk-clip)">
-                <rect x="31" y="35" width="38" height="52" fill="#1b1b1b" />
-                <path d="M41 35 V87 M50 35 V87 M59 35 V87" stroke="#3b3b3b" stroke-width="2.2" />
-                <rect x="31" y="54" width="38" height="13" fill="#f07a1a" />
-                <path d="M31 54 H69 M31 67 H69" stroke="url(#pin-gold)" stroke-width="1.6" />
-              </g>
-              <rect x="37" y="21" width="26" height="13" rx="3" fill="#f07a1a" stroke="url(#pin-gold)" stroke-width="2.6" />
-              <path d="M61 26 Q77 28 73 54" fill="none" stroke="url(#pin-gold)" stroke-width="5.5" stroke-linecap="round" />
-              <circle cx="33" cy="19" r="8.5" fill="none" stroke="url(#pin-gold)" stroke-width="3.6" />
-              <ellipse cx="40" cy="47" rx="3.5" ry="9" fill="#fff" opacity="0.3" />
-            </svg>
+          <button class="pin" type="button" data-power="bakugo" aria-label="Bakugo's grenade gauntlet pin: click it" title="Bakugo's grenade gauntlet" style="--px: 3.95; --py: 0.35; --pr: -5deg; --mx: 23.5">
+            <img src="assets/objects/pin_bakugo.webp" alt="" width="480" height="480" draggable="false" />
           </button>
-          <button class="pin" type="button" data-power="shoto" aria-label="Shoto's ice and fire pin: click it" title="Shoto's ice and fire" style="--px: 6.7; --py: 0.95; --pr: 8deg; --mx: 38">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <clipPath id="pin-sh-clip"><circle cx="50" cy="50" r="38" /></clipPath>
-              <circle cx="50" cy="50" r="44" fill="url(#pin-gold)" />
-              <g clip-path="url(#pin-sh-clip)">
-                <rect x="0" y="0" width="50" height="100" fill="#cfe8fb" />
-                <rect x="50" y="0" width="50" height="100" fill="#d9372b" />
-                <g fill="#fff" stroke="#8fc3e8" stroke-width="1.2" stroke-linejoin="round">
-                  <path d="M24 26 L31 40 L24 56 L17 40Z" /><path d="M38 48 L44 60 L38 76 L32 60Z" /><path d="M20 62 L25 70 L20 82 L15 70Z" /><path d="M36 18 L40 26 L36 36 L32 26Z" />
-                </g>
-                <path d="M62 84 C49 76 52 58 61 49 C60 57 65 60 68 55 C66 45 72 38 74 30 C78 42 88 50 86 66 C85 76 78 82 72 85Z" fill="#ff8a1f" />
-                <path d="M66 82 C59 76 61 66 66 61 C67 66 71 67 72 63 C76 69 80 74 76 82Z" fill="#ffe066" />
-              </g>
-              <path d="M50 8 V92" stroke="url(#pin-gold)" stroke-width="3" />
-              <circle cx="50" cy="50" r="38" fill="none" stroke="url(#pin-gold)" stroke-width="2" />
-              <path d="M22 22 Q30 14 40 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.55" />
-            </svg>
+          <button class="pin" type="button" data-power="shoto" aria-label="Shoto's ice and fire pin: click it" title="Shoto's ice and fire" style="--px: 7.1; --py: 0.6; --pr: 8deg; --mx: 40">
+            <img src="assets/objects/pin_shoto.webp" alt="" width="480" height="480" draggable="false" />
           </button>
           <!-- paint -->
           <i class="item sprite s-paint_red" style="--x: 7.6; --y: 0.1; --w: 9.6"></i>
@@ -252,7 +190,7 @@
             <i class="sprite s-gearL_sm spin"></i><i class="sheen"></i>
           </div>
           <i class="item sprite s-bolt b c" style="--x: -12.5; --y: 0.4; --w: 3.6"></i>
-          <i class="item sprite s-nut b c" style="--x: 8.5; --y: 1.1; --w: 1.9"></i>
+          <i class="item sprite s-nut b c" style="--x: 9; --y: 0.7; --w: 1.6"></i>
           <!-- colour -->
           <i
             class="item sprite s-brush r b m"
