@@ -166,9 +166,36 @@ blockquote {
   width: 100%;
   height: 100%;
 }
-#paint.on {
+#paint.on,
+#boardpaint.on {
   cursor: none;
   touch-action: none;
+}
+/* the canvas: woven cotton on a stretcher, over the desk */
+.board {
+  position: fixed;
+  z-index: 7;
+  left: 4vw;
+  right: 4vw;
+  top: calc(var(--barh, 64px) + 8px);
+  bottom: 26px;
+  background:
+    repeating-linear-gradient(0deg, rgba(110, 92, 64, 0.07) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(110, 92, 64, 0.07) 0 1px, transparent 1px 4px),
+    #f4f0e7;
+  box-shadow:
+    inset 0 0 50px rgba(110, 92, 64, 0.14),
+    0 2px 3px rgba(4, 14, 32, 0.4),
+    12px 18px 40px rgba(4, 14, 32, 0.5);
+}
+.board[hidden] {
+  display: none;
+}
+#boardpaint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 #paint.on ~ .item:not(.tin) {
   pointer-events: none;
@@ -254,15 +281,20 @@ blockquote {
     0 0 0 4px var(--ink);
 }
 .paintbar {
-  position: fixed; /* top of the screen, clear of the notes and the email tape */
-  left: 50%;
+  position: fixed; /* top centre of the screen, clear of the notes */
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-inline: auto;
   top: 14px;
   z-index: 12;
-  translate: -50% 0;
   display: flex;
   gap: 8px;
   align-items: center;
   white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 24px);
   pointer-events: auto;
   background: var(--sheet);
   padding: 7px 8px 7px 14px;
@@ -284,6 +316,25 @@ blockquote {
 }
 .paintbar.dry span {
   color: #b3261e;
+}
+.paintbar .swatches {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+}
+.paintbar .swatches[hidden] {
+  display: none;
+}
+.paintbar .swatches button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--sheet);
+  box-shadow: 0 0 0 1px rgba(21, 32, 46, 0.3);
+}
+.paintbar .swatches button.sel {
+  box-shadow: 0 0 0 2px var(--ink);
 }
 .paintbar[hidden],
 #tray[hidden] {
@@ -1575,12 +1626,25 @@ dialog button {
     right: 8px;
     top: auto;
     bottom: 8px;
-    translate: none;
+    width: auto;
+    margin-inline: 0;
     z-index: 12;
     flex-wrap: wrap;
   }
-  .paintbar span {
+  .paintbar > span:first-child {
     flex: 1;
+  }
+  .paintbar .swatches {
+    order: 5;
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .board {
+    left: 8px;
+    right: 8px;
+    top: 10px;
+    bottom: var(--barh, 150px);
   }
   #hand {
     width: 190px;

@@ -1,34 +1,73 @@
-/* painting on the mat */
-const cv = document.getElementById("paint"),
-  cx = cv.getContext("2d"),
-  hand = document.getElementById("hand"),
+/* painting on the mat, or on a canvas */
+const hand = document.getElementById("hand"),
   bar = document.getElementById("bar"),
-  brushEl = document.getElementById("brush");
+  brushEl = document.getElementById("brush"),
+  boardEl = document.getElementById("board"),
+  swatches = bar.querySelector(".swatches");
+/* Two surfaces to paint on. The one in use lends its paint to the variables
+   further down (W, HH, H, A, P...), and gets them back when you switch. */
+const surfaces = {
+  mat: { cv: document.getElementById("paint"), shade: [4, 14, 32], weave: false },
+  board: { cv: document.getElementById("boardpaint"), shade: [58, 48, 38], weave: true },
+};
+let surf = surfaces.mat,
+  cv = surf.cv,
+  cx = (surf.cx = cv.getContext("2d"));
 let colour = null,
   painted = false,
   stroke = null,
+  toldDry = false,
   ink = 0; // how much paint is left on the brush: 1 is a fresh dip, 0 is dry
 const inkState = () => (ink <= 0 ? 0 : ink < 0.25 ? 1 : 2);
+const onBoard = () => !boardEl.hidden;
 function showBar() {
-  bar.hidden = !colour && !painted;
+  bar.hidden = !colour && !painted && !onBoard();
   bar.firstElementChild.textContent = !colour
-    ? "Nice painting"
+    ? painted
+      ? "Nice painting"
+      : "Pick a colour"
     : ink <= 0
-      ? "Out of paint. Dip the brush again"
+      ? "Out of paint. The brush still blends"
       : ink < 0.25
         ? "Running low on " + colour.name
         : "Painting with " + colour.name;
   bar.style.setProperty("--left", Math.max(0, ink));
   bar.classList.toggle("dry", !!colour && ink <= 0);
   bar.querySelector('[data-do="down"]').hidden = !colour;
+  bar.querySelector('[data-do="board"]').textContent = onBoard()
+    ? "Back to the mat"
+    : "Paint on a canvas";
+  swatches.hidden = !onBoard();
   document.body.classList.toggle("painting", !bar.hidden);
+  document.documentElement.style.setProperty("--barh", bar.offsetHeight + 20 + "px");
+}
+/* switch which surface the brush paints on */
+function use(name) {
+  if (surf === surfaces[name]) return;
+  if (dirty) light();
+  Object.assign(surf, { W, HH, D, H, A, P, painted });
+  surf = surfaces[name];
+  cv = surf.cv;
+  cx = surf.cx ||= cv.getContext("2d");
+  ({ W = 0, HH = 0, D = 1, H, A, P, painted = false } = surf);
+  dirty = null;
+}
+function toggleBoard() {
+  const open = !onBoard();
+  boardEl.hidden = !open;
+  stroke = null;
+  use(open ? "board" : "mat");
+  sizeCanvas();
+  showBar();
 }
 function hold(btn) {
   $(".pans .sel").forEach((b) => b.classList.remove("sel"));
   colour = btn ? { c: btn.dataset.c, name: btn.dataset.colour } : null;
   ink = colour ? 1 : 0;
+  toldDry = false;
   btn?.classList.add("sel");
-  cv.classList.toggle("on", !!colour);
+  $(".pans button").forEach((p, i) => swatches.children[i]?.classList.toggle("sel", p === btn));
+  Object.values(surfaces).forEach((s) => s.cv.classList.toggle("on", !!colour));
   brushEl.style.visibility = colour ? "hidden" : "";
   hand.style.display = "none";
   if (colour) {
@@ -43,8 +82,19 @@ $(".pans button").forEach((b) =>
     if (!fine) say("Now paint anywhere on the blue mat", b);
   }),
 );
+/* the same colours as small dots in the bar, for when the canvas covers the tin */
+$(".pans button").forEach((p) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.style.background = p.dataset.c;
+  b.title = p.dataset.colour;
+  b.setAttribute("aria-label", p.getAttribute("aria-label"));
+  b.addEventListener("click", () => hold(p));
+  swatches.append(b);
+});
 bar.addEventListener("click", (e) => {
   const d = e.target.dataset.do;
+  if (d === "board") toggleBoard();
   if (d === "wipe") {
     wipe();
     showBar();
@@ -68,7 +118,14 @@ desk.addEventListener("pointerleave", () => (hand.style.display = "none"));
 /* The paint has real thickness. For every pixel we store how thick the paint is (H), its colour
    (P) and how much it covers the mat (A). Light from the top left is then worked out from H. */
 /* runsDryAfter: how far, in pixels, one dip of paint lasts before the brush is dry */
-const BRUSH = { width: 17, runsDryAfter: 3000, thickness: 1, shine: 0.8 }; // try changing these
+const BRUSH = { width: 17, runsDryAfter: 9000, thickness: 1, shine: 0.8 }; // try changing these
+/* how paint colours mix: 0 mixes like light (blue + yellow = grey), 1 like pigment (blue + yellow = green) */
+const PIGMENT = 0.65;
+const blend = (a, b, t) => {
+  if (t <= 0) return a;
+  const lin = a + (b - a) * t;
+  return lin + (a * (b / a) ** t - lin) * PIGMENT;
+};
 let W = 0,
   HH = 0,
   D = 1,
@@ -94,10 +151,10 @@ const N = 256,
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 function sizeCanvas() {
-  if (!desk.offsetParent) return;
+  if (!cv.getClientRects().length || !cv.clientWidth) return;
   const d = Math.min(2, devicePixelRatio || 1),
-    w = Math.round(desk.clientWidth * d),
-    h = Math.round(desk.clientHeight * d);
+    w = Math.round(cv.clientWidth * d),
+    h = Math.round(cv.clientHeight * d);
   if (H && w === W && h === HH) return;
   const old = painted && d === D ? { W, HH, H, A, P } : null;
   if (!old) painted = false;
@@ -157,7 +214,8 @@ function light() {
     o = img.data,
     sx = Math.round(1.6 * D),
     sy = Math.round(2.2 * D),
-    k = 1.25 * D;
+    k = 1.25 * D,
+    [s0, s1, s2] = surf.shade;
   for (let y = y0, q = 0; y < y1; y++)
     for (let x = x0; x < x1; x++, q += 4) {
       const i = y * W + x,
@@ -166,9 +224,9 @@ function light() {
         shadow = clamp(H[from] * A[from]) * 0.42;
       if (a < 0.004) {
         if (shadow > 0.01) {
-          o[q] = 4;
-          o[q + 1] = 14;
-          o[q + 2] = 32;
+          o[q] = s0;
+          o[q + 1] = s1;
+          o[q + 2] = s2;
           o[q + 3] = shadow * 255;
         }
         continue;
@@ -183,9 +241,9 @@ function light() {
         b = 0.42 + 0.86 * Math.max(0, lit);
       const over = a + shadow * (1 - a),
         m = a / over;
-      o[q] = (P[i * 3] * b + shine) * m + 4 * (1 - m);
-      o[q + 1] = (P[i * 3 + 1] * b + shine) * m + 14 * (1 - m);
-      o[q + 2] = (P[i * 3 + 2] * b + shine) * m + 32 * (1 - m);
+      o[q] = (P[i * 3] * b + shine) * m + s0 * (1 - m);
+      o[q + 1] = (P[i * 3 + 1] * b + shine) * m + s1 * (1 - m);
+      o[q + 2] = (P[i * 3 + 2] * b + shine) * m + s2 * (1 - m);
       o[q + 3] = over * 255;
     }
   cx.putImageData(img, x0, y0);
@@ -244,6 +302,7 @@ function newStroke(x, y) {
     end: 0,
     rag: new Float32Array(B + 1),
     col: new Float32Array((B + 1) * 3),
+    base: null, // the colour each bristle was loaded with
   };
   for (let i = 0; i <= B; i++) {
     const t = (Math.random() - 0.5) * 0.12;
@@ -252,6 +311,7 @@ function newStroke(x, y) {
     for (let c = 0; c < 3; c++)
       s.col[i * 3 + c] = Math.max(3, t > 0 ? rgb[c] + (255 - rgb[c]) * t : rgb[c] * (1 + t));
   }
+  s.base = s.col.slice();
   return s;
 }
 
@@ -284,31 +344,46 @@ function dab(s, x, y) {
         u = Math.abs(dx * c + dy * n + (s.rag[j] * (1 - e) + s.rag[j + 1] * e) * T * 2.4) / T;
       if (u >= 1) continue;
       const hair = s.hair[j] * (1 - e) + s.hair[j + 1] * e;
-      const grain = load > 0.75 ? 0.5 : smooth(px / D / 1.7, py / D / 1.7);
-      let wet = clamp((load * 1.75 + hair * 1.5 + grain * 0.45 - 1.02) * 3);
-      if (wet <= 0) continue;
-      wet *= clamp(load * 6); // the last of the paint fades out to nothing
-      if (wet <= 0) continue;
-      wet *= clamp((1 - Math.abs(v)) * R * 0.75) * clamp((1 - u) * 2.5);
+      const foot = clamp((1 - Math.abs(v)) * R * 0.75) * clamp((1 - u) * 2.5);
+      if (foot <= 0) continue;
+      /* dry-brush grain: random on the mat, the weave of the cotton on a canvas */
+      const grain =
+        load > (surf.weave ? 0.9 : 0.75)
+          ? 0.5
+          : surf.weave
+            ? smooth(px / D / 1.7, py / D / 1.7) * 0.4 +
+              (0.5 + 0.5 * Math.sin((px * 1.571) / D) * Math.sin((py * 1.571) / D)) * 0.6
+            : smooth(px / D / 1.7, py / D / 1.7);
       const i = py * W + px,
-        rim = Math.exp(-(((Math.abs(v) - 0.9) / 0.075) ** 2));
-      const h =
-        BRUSH.thickness *
-          (0.12 +
-            (0.45 + 0.55 * load) * s.fat * (1.05 * hair + rim * 0.4 * (0.3 + hair)) +
-            blob * (0.4 + hair)) +
-        Math.min(0.5, H[i]) * 0.22;
-      const had = A[i],
-        mix = had > 0.3 ? 0.5 * wet : wet;
-      H[i] += (h - H[i]) * wet * 0.55;
-      A[i] = had + (1 - had) * wet;
-      for (let k = 0, q = i * 3; k < 3; k++) {
-        const mine = s.col[j * 3 + k];
-        if (had > 0.3 && !((px + py) & 3))
-          s.col[j * 3 + k] = Math.exp(
-            Math.log(mine) * 0.996 + Math.log(Math.max(3, P[q + k])) * 0.004,
-          );
-        P[q + k] = had < 0.02 ? mine : P[q + k] + (mine - P[q + k]) * mix;
+        had = A[i];
+      // the last of the paint fades out to nothing
+      const wet =
+        clamp((load * 1.75 + hair * 1.5 + grain * 0.45 - 1.02) * 3) * clamp(load * 6) * foot;
+      // a brush dragged through wet paint pushes it around and mixes it, even once it is dry
+      const smear = had > 0.05 ? foot * had * (0.22 + 0.3 * hair) : 0;
+      if (wet <= 0 && smear < 0.01) continue;
+      if (wet > 0) {
+        const rim = Math.exp(-(((Math.abs(v) - 0.9) / 0.075) ** 2));
+        const h =
+          BRUSH.thickness *
+            (0.12 +
+              (0.45 + 0.55 * load) * s.fat * (1.05 * hair + rim * 0.4 * (0.3 + hair)) +
+              blob * (0.4 + hair)) +
+          Math.min(0.5, H[i]) * 0.22;
+        H[i] += (h - H[i]) * wet * 0.55;
+        A[i] = had + (1 - had) * wet;
+      } else H[i] *= 1 - smear * 0.03; // smudging softens the ridges
+      // new paint mixes with what is under it instead of covering it,
+      // and the brush picks up some of that colour and carries it along
+      const mix = had < 0.02 ? 1 : Math.max(had > 0.3 ? 0.4 * wet : wet, smear * 0.4),
+        odd = (px + py) & 1, // pick up and top up on every other pixel, at twice the rate
+        take = odd && had > 0.02 ? 0.008 + smear * 0.06 : 0,
+        feed = odd ? 0.008 * load : 0; // paint in the brush keeps topping the bristles up
+      for (let k = 0, q = i * 3, c = j * 3 + k; k < 3; k++, c++) {
+        const mine = s.col[c],
+          there = Math.max(3, P[q + k]);
+        P[q + k] = had < 0.02 ? mine : blend(there, mine, mix);
+        if (take || feed) s.col[c] = blend(blend(mine, there, take), s.base[c], feed);
       }
     }
   touch(x0, y0, x1, y1);
@@ -349,12 +424,14 @@ const at = (e) => {
   const r = cv.getBoundingClientRect();
   return [(e.clientX - r.left) * D, (e.clientY - r.top) * D];
 };
-cv.addEventListener("pointerdown", (e) => {
+const onBoth = (n, f) => Object.values(surfaces).forEach((x) => x.cv.addEventListener(n, f));
+onBoth("pointerdown", (e) => {
   if (!colour || e.button) return;
   e.preventDefault();
-  if (ink <= 0) {
-    say("Out of paint. Click a colour to dip the brush again", $(".pans .sel")[0] || bar);
-    return;
+  if (e.currentTarget !== cv) return;
+  if (ink <= 0 && !toldDry) {
+    toldDry = true;
+    say("Out of paint: the brush now blends what is there. Pick a colour for more", bar);
   }
   sizeCanvas();
   follow(e);
@@ -363,7 +440,7 @@ cv.addEventListener("pointerdown", (e) => {
   painted = true;
   showBar();
 });
-cv.addEventListener("pointermove", (e) => {
+onBoth("pointermove", (e) => {
   if (!stroke) return;
   const all = e.getCoalescedEvents?.() ?? [];
   for (const p of all.length ? all : [e]) moveTo(stroke, ...at(p));
@@ -373,13 +450,13 @@ cv.addEventListener("pointermove", (e) => {
   else bar.style.setProperty("--left", ink);
 });
 for (const n of ["pointerup", "pointercancel"])
-  cv.addEventListener(n, () => {
+  onBoth(n, () => {
     if (stroke && n === "pointerup") {
       const s = stroke;
       if (s.len < 1) {
         s.dir = 0.6;
         for (let i = -9; i <= 9; i++) dab(s, s.x + i * D, s.y + i * 0.5 * D);
-        s.ink -= 0.02; // a dab uses a little paint too
+        s.ink -= 0.007; // a dab uses a little paint too
       } else {
         (moveTo(s, s.px + (s.px - s.mx) * 0.5, s.py + (s.py - s.my) * 0.5),
           (s.end = 0.35),

@@ -39,6 +39,17 @@
       <section class="page" id="p-home" aria-label="Home">
         <div class="desk" id="desk">
           <canvas id="paint" aria-hidden="true"></canvas>
+          <!-- a canvas to paint on, opened from the paint bar -->
+          <div class="board" id="board" hidden>
+            <canvas id="boardpaint" aria-label="Canvas to paint on"></canvas>
+          </div>
+          <div class="paintbar" id="bar" hidden>
+            <span></span><i class="level" aria-hidden="true"></i
+            ><span class="swatches" role="group" aria-label="Colours" hidden></span
+            ><button type="button" data-do="board">Paint on a canvas</button
+            ><button type="button" data-do="wipe">Wipe clean</button
+            ><button type="button" data-do="down">Put the brush down</button>
+          </div>
           <!-- paint -->
           <i class="item sprite s-paint_red" style="--x: 7.6; --y: 0.1; --w: 9.6"></i>
           <i class="item sprite s-tube_red" style="--x: 0.3; --y: 0.3; --w: 9.4"></i>
@@ -322,10 +333,6 @@
                 ></a
               >
             </nav>
-            <div class="paintbar" id="bar" hidden>
-              <span></span><i class="level" aria-hidden="true"></i><button type="button" data-do="wipe">Wipe clean</button
-              ><button type="button" data-do="down">Put the brush down</button>
-            </div>
           </div>
         </div>
       </section>
