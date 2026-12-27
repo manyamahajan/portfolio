@@ -74,6 +74,23 @@ route();
 nums();
 document.fonts?.load('800 40px "Host Grotesk"').then(fitName);
 
+/* the GO BEYOND! note: each click peels it off and sticks it back in new colours */
+const looks = [
+  ["allmight", "All Might"],
+  ["deku", "Deku"],
+  ["bakugo", "Bakugo"],
+  ["shoto", "Shoto"],
+];
+document.getElementById("beyond")?.addEventListener("click", (e) => {
+  const note = e.currentTarget,
+    next = looks[(looks.findIndex(([t]) => t === note.dataset.theme) + 1) % looks.length];
+  note.dataset.theme = next[0];
+  note.querySelector(".who").textContent = next[1];
+  note.classList.remove("peel");
+  void note.offsetWidth; // restart the animation
+  note.classList.add("peel");
+});
+
 /* small label that explains things */
 const tip = document.getElementById("tip");
 let tipT;

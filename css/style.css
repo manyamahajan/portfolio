@@ -824,6 +824,96 @@ a.note:hover b {
   opacity: 1;
 }
 
+/* ============ the GO BEYOND! note ============ */
+.beyond {
+  --paper: #f7d23e;
+  --ink2: #1b2f6b;
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(0.55 * var(--cm));
+  width: calc(3.7 * var(--cm));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  rotate: -4deg;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 1px 1px 18% 1px / 1px 1px 5% 1px; /* the bottom corner curls up */
+  background: var(--paper);
+  color: var(--ink2);
+  cursor: pointer;
+  box-shadow:
+    0 1px 1px rgba(4, 14, 32, 0.25),
+    3px 9px 14px -4px rgba(4, 14, 32, 0.55);
+  transition:
+    translate 0.2s ease-out,
+    rotate 0.2s ease-out;
+}
+/* light on the paper, and a darker band where it is stuck down */
+.beyond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.07), transparent 14%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 45%, rgba(0, 0, 0, 0.1));
+  pointer-events: none;
+}
+.beyond:hover {
+  translate: -50% -4px;
+  rotate: -2deg;
+}
+.beyond .say {
+  position: relative;
+  width: 100%;
+  font: 800 19cqw/0.92 var(--display);
+  letter-spacing: -0.03em;
+  text-align: center;
+  padding: 0 6%;
+}
+.beyond .who {
+  position: absolute;
+  right: 9%;
+  bottom: 8%;
+  font: 500 max(9px, 6.5cqw)/1 var(--body);
+  opacity: 0.75;
+}
+.beyond.peel {
+  animation: peel 0.42s ease-out;
+}
+@keyframes peel {
+  40% {
+    scale: 1.08;
+    rotate: 6deg;
+    box-shadow: 8px 22px 26px -6px rgba(4, 14, 32, 0.5);
+  }
+}
+.beyond[data-theme="deku"] {
+  --paper: #2f9e6b;
+  --ink2: #0f241a;
+}
+.beyond[data-theme="bakugo"] {
+  --paper: #f2791f;
+  --ink2: #141414;
+}
+/* half ice, half fire: white on the left, red on the right, and the words the other way round */
+.beyond[data-theme="shoto"] {
+  background: linear-gradient(90deg, #f3f3f0 50%, #d33a32 50%);
+}
+.beyond[data-theme="shoto"] .say {
+  background: linear-gradient(90deg, #d33a32 50%, #f3f3f0 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.beyond[data-theme="shoto"] .who {
+  color: #f3f3f0;
+}
+
 /* ============ inner pages: one sheet of paper on the mat ============ */
 .wrap {
   position: relative;
@@ -1525,6 +1615,10 @@ dialog button {
   .tabs .home span {
     padding: 10px 7px 10px 14px;
     clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+  }
+  .beyond {
+    width: 30vw;
+    bottom: 1.5vw;
   }
   .stickers {
     display: flex;
