@@ -824,10 +824,8 @@ a.note:hover b {
   opacity: 1;
 }
 
-/* ============ the GO BEYOND! note ============ */
+/* ============ the GO BEYOND! note and the enamel pins ============ */
 .beyond {
-  --paper: #f7d23e;
-  --ink2: #1b2f6b;
   position: absolute;
   z-index: 4;
   left: 50%;
@@ -839,18 +837,12 @@ a.note:hover b {
   container-type: inline-size;
   display: grid;
   place-items: center;
-  padding: 0;
-  border: 0;
   border-radius: 1px 1px 18% 1px / 1px 1px 5% 1px; /* the bottom corner curls up */
-  background: var(--paper);
-  color: var(--ink2);
-  cursor: pointer;
+  background: #f7d23e;
+  color: #1b2f6b;
   box-shadow:
     0 1px 1px rgba(4, 14, 32, 0.25),
     3px 9px 14px -4px rgba(4, 14, 32, 0.55);
-  transition:
-    translate 0.2s ease-out,
-    rotate 0.2s ease-out;
 }
 /* light on the paper, and a darker band where it is stuck down */
 .beyond::before {
@@ -863,10 +855,6 @@ a.note:hover b {
     linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 45%, rgba(0, 0, 0, 0.1));
   pointer-events: none;
 }
-.beyond:hover {
-  translate: -50% -4px;
-  rotate: -2deg;
-}
 .beyond .say {
   position: relative;
   width: 100%;
@@ -875,46 +863,48 @@ a.note:hover b {
   text-align: center;
   padding: 0 6%;
 }
-.beyond .who {
+.pin {
   position: absolute;
-  right: 9%;
-  bottom: 8%;
-  font: 500 max(9px, 6.5cqw)/1 var(--body);
-  opacity: 0.75;
+  z-index: 4;
+  left: calc(50% + var(--px) * var(--cm));
+  bottom: calc(var(--py) * var(--cm));
+  width: calc(2.85 * var(--cm));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  rotate: var(--pr);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(1px 2px 1px rgba(4, 14, 32, 0.45)) drop-shadow(2px 6px 6px rgba(4, 14, 32, 0.35));
+  transition:
+    translate 0.18s ease-out,
+    scale 0.18s ease-out;
 }
-.beyond.peel {
-  animation: peel 0.42s ease-out;
+.pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-@keyframes peel {
-  40% {
-    scale: 1.08;
-    rotate: 6deg;
-    box-shadow: 8px 22px 26px -6px rgba(4, 14, 32, 0.5);
-  }
+.pin:hover,
+.pin:focus-visible {
+  translate: -50% -4px;
+  scale: 1.08;
 }
-.beyond[data-theme="deku"] {
-  --paper: #2f9e6b;
-  --ink2: #0f241a;
+.pin.charged {
+  filter: drop-shadow(0 0 10px #fff6c8) drop-shadow(0 0 22px var(--glow, #ffd23f));
 }
-.beyond[data-theme="bakugo"] {
-  --paper: #f2791f;
-  --ink2: #141414;
+.pin[data-power="deku"] {
+  --glow: #3dff9a;
 }
-/* half ice, half fire: white on the left, red on the right, and the words the other way round */
-.beyond[data-theme="shoto"] {
-  background: linear-gradient(90deg, #f3f3f0 50%, #d33a32 50%);
+.pin[data-power="bakugo"] {
+  --glow: #ff7a1a;
 }
-.beyond[data-theme="shoto"] .say {
-  background: linear-gradient(90deg, #d33a32 50%, #f3f3f0 50%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.beyond[data-theme="shoto"] .who {
-  color: #f3f3f0;
+.pin[data-power="shoto"] {
+  --glow: #9fd4ff;
 }
 
-/* the note's hidden powers (js/powers.js) */
+/* the powers draw on a layer over the whole screen */
 .fx {
   position: fixed;
   inset: 0;
@@ -932,16 +922,58 @@ a.note:hover b {
   touch-action: none;
   cursor: crosshair;
 }
-.beyond.charged {
-  box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.7),
-    0 0 28px 6px var(--paper),
-    3px 9px 14px -4px rgba(4, 14, 32, 0.55);
+/* the name of the move, slammed onto the screen */
+.fx-title {
+  position: fixed;
+  inset: 0;
+  z-index: 13;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }
-.beyond[data-theme="shoto"].charged {
-  box-shadow:
-    -14px 0 26px 2px rgba(190, 225, 255, 0.9),
-    14px 0 26px 2px rgba(255, 110, 30, 0.9);
+.fx-title[hidden] {
+  display: none;
+}
+.fx-title span {
+  max-width: 92vw;
+  font: clamp(44px, 10.5vw, 170px) / 0.9 "Knewave", var(--display);
+  text-align: center;
+  color: var(--c, #ffd23f);
+  -webkit-text-stroke: max(2px, 0.25vw) var(--edge, #1b2f6b);
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 rgba(4, 14, 32, 0.45);
+  rotate: -6deg;
+  animation: slam var(--t, 2.4s) both;
+}
+.fx-title.split span {
+  background: linear-gradient(90deg, #e9f6ff 50%, #ff5a1f 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0.07em 0 rgba(4, 14, 32, 0.45));
+}
+@keyframes slam {
+  0% {
+    scale: 3.2;
+    opacity: 0;
+  }
+  12% {
+    scale: 0.92;
+    opacity: 1;
+  }
+  18% {
+    scale: 1.04;
+  }
+  24%,
+  82% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.12;
+    opacity: 0;
+  }
 }
 .jumping {
   animation: jump 0.95s both;
@@ -1678,6 +1710,11 @@ dialog button {
   .beyond {
     width: 30vw;
     bottom: 1.5vw;
+  }
+  .pin {
+    left: calc(50% + var(--mx) * 1vw);
+    bottom: calc(var(--py) * 3vw + 2vw);
+    width: 14vw;
   }
   .stickers {
     display: flex;

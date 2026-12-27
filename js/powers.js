@@ -1,30 +1,38 @@
 /* ============================================================
-   Hidden powers of the GO BEYOND! note.
-   Set one off by typing PLUS ULTRA on the opening page, or by
-   clicking the note 10 times quickly. Which power you get depends
-   on the note's current look:
-     All Might  a shockwave throws everything on the desk up
-     Deku       green lightning crackles and follows the cursor
-     Bakugo     click anywhere for explosions
-     Shoto      frost on the left half, flames on the right
+   The four enamel pins next to the GO BEYOND! note.
+   Click a pin to set off its power over the whole screen:
+     All Might  UNITED STATES OF SMASH: the page shakes, everything jumps
+     Deku       green lightning everywhere, following the cursor
+     Bakugo     explosions across the screen, then click for more
+     Shoto      ice over the left half, fire up the right
    ============================================================ */
 (() => {
-  const note = document.getElementById("beyond"),
-    desk = document.getElementById("desk");
-  if (!note || !desk) return;
+  const desk = document.getElementById("desk"),
+    pins = document.querySelectorAll(".pin[data-power]");
+  if (!desk || !pins.length) return;
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     rand = (a, b) => a + Math.random() * (b - a),
-    pick = (list) => list[(Math.random() * list.length) | 0];
+    pick = (list) => list[(Math.random() * list.length) | 0],
+    TAU = Math.PI * 2;
 
-  /* one full-screen layer to draw the effects on */
+  /* a full-screen layer to draw on, and one for the name of the move */
   const fx = document.createElement("canvas");
   fx.className = "fx";
   fx.setAttribute("aria-hidden", "true");
-  document.body.append(fx);
+  const title = document.createElement("div");
+  title.className = "fx-title";
+  title.hidden = true;
+  title.setAttribute("aria-live", "polite");
+  title.innerHTML = "<span></span>";
+  document.body.append(fx, title);
   const g = fx.getContext("2d");
   let W = 0,
-    H = 0;
+    H = 0,
+    busy = false,
+    pointer = null,
+    from = null; // the pin that was clicked
+
   function size() {
     const d = Math.min(2, devicePixelRatio || 1);
     W = innerWidth;
@@ -33,50 +41,34 @@
     fx.height = H * d;
     g.setTransform(d, 0, 0, d, 0, 0);
   }
-
-  const names = {
-    allmight: "Shockwave",
-    deku: "Lightning",
-    bakugo: "Explosions",
-    shoto: "Ice and fire",
+  const centreOf = (el) => {
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
   };
-  let busy = false,
-    pointer = null;
 
-  function fire() {
-    if (busy || !note.offsetParent) return;
-    busy = true;
-    const look = note.dataset.theme in names ? note.dataset.theme : "allmight";
-    size();
-    fx.classList.add("on");
-    note.classList.add("charged");
-    found(look);
-    ({ allmight: shockwave, deku: lightning, bakugo: explosions, shoto: iceAndFire })[look]();
-  }
-  function done() {
-    g.clearRect(0, 0, W, H);
-    fx.classList.remove("on", "live");
-    note.classList.remove("charged");
-    busy = false;
+  function shout(text, colour, edge, ms, split = false) {
+    const s = title.firstChild;
+    s.innerHTML = text;
+    title.classList.toggle("split", split);
+    title.style.setProperty("--c", colour);
+    title.style.setProperty("--edge", edge);
+    title.style.setProperty("--t", ms + "ms");
+    title.hidden = false;
+    s.style.animation = "none";
+    void s.offsetWidth;
+    s.style.animation = "";
   }
 
-  /* remember which powers this visitor has found */
-  function found(look) {
-    let seen = [];
-    try {
-      seen = JSON.parse(localStorage.getItem("powers") || "[]");
-    } catch {}
-    if (!seen.includes(look)) seen.push(look);
-    try {
-      localStorage.setItem("powers", JSON.stringify(seen));
-    } catch {}
-    const n = seen.length;
-    say(
-      n === 4
-        ? `${names[look]}! You have found all four powers. PLUS ULTRA!`
-        : `Power found: ${names[look]} (${n} of 4). Change the note's colour to find the others.`,
-      note,
-      look === "bakugo" ? 6500 : 4200,
+  /* shake the whole opening page; it moves by top/left so nothing fixed inside it jumps */
+  function shake(ms, px) {
+    if (calm) return;
+    const n = Math.max(6, Math.round(ms / 40));
+    desk.animate(
+      Array.from({ length: n + 1 }, (_, i) => {
+        const k = i === n ? 0 : px * (1 - i / n);
+        return { top: rand(-k, k) + "px", left: rand(-k, k) + "px" };
+      }),
+      { duration: ms, easing: "linear" },
     );
   }
 
@@ -90,72 +82,112 @@
       if (t < ms) requestAnimationFrame(step);
       else {
         after?.();
-        done();
+        g.clearRect(0, 0, W, H);
+        fx.classList.remove("on", "live");
+        title.hidden = true;
+        from.classList.remove("charged");
+        busy = false;
       }
     };
     requestAnimationFrame(step);
   }
+  const fadeOut = (k, from = 0.85) => (k > from ? (1 - k) / (1 - from) : 1);
 
-  /* the whole desk jolts (moves by top/left so nothing fixed inside it shifts) */
-  function shake(ms = 260, px = 9) {
-    if (calm) return;
-    desk.animate(
-      Array.from({ length: 7 }, (_, i) =>
-        i === 6
-          ? { top: "0px", left: "0px" }
-          : { top: rand(-px, px) + "px", left: rand(-px, px) + "px" },
-      ),
-      { duration: ms, easing: "linear" },
-    );
-  }
-
-  const centreOf = (el) => {
-    const r = el.getBoundingClientRect();
-    return [r.left + r.width / 2, r.top + r.height / 2];
-  };
-
-  /* ---------- All Might: shockwave ---------- */
-  function shockwave() {
-    const [cx, cy] = centreOf(note),
-      things = [...desk.querySelectorAll(".item, .centre .note, .stickers a, .beyond")];
-    shake(220, 6);
-    things.forEach((el) => {
-      const [x, y] = centreOf(el),
-        far = Math.hypot(x - cx, y - cy);
-      el.style.setProperty("--jump", (calm ? 14 : rand(70, 150)) + "px");
-      // jump from wherever it sits now, including where a visitor dragged it
-      const [jx = "0px", jy = "0px"] = (getComputedStyle(el).translate.replace("none", "") || "0px").split(" ");
-      el.style.setProperty("--jx", jx);
-      el.style.setProperty("--jy", jy);
-      el.style.animationDelay = Math.min(450, far * 0.35) + "ms";
-      el.classList.remove("jumping");
-      void el.offsetWidth;
-      el.classList.add("jumping");
-    });
-    // everything lands at about the same time: thud
-    setTimeout(() => shake(300, 10), 950);
-    setTimeout(() => things.forEach((el) => el.classList.remove("jumping")), 1600);
-    const reach = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
-    loop(1300, (t) => {
-      for (const [lag, width] of [
-        [0, 18],
-        [140, 8],
+  /* ---------- All Might: UNITED STATES OF SMASH ---------- */
+  function smash() {
+    const [cx, cy] = [W / 2, H / 2],
+      [ox, oy] = centreOf(from),
+      hit = 800, // ms of wind-up before the punch lands
+      things = [...desk.querySelectorAll(".item, .centre .note, .stickers a, .beyond, .pin")],
+      dust = [],
+      reach = Math.hypot(W, H);
+    shake(hit, 3); // the wind-up rumble
+    setTimeout(() => {
+      shout("UNITED STATES<br />OF SMASH!", "#ffd23f", "#1b2f6b", 2700);
+      shake(1700, 30);
+      things.forEach((el) => {
+        const [x, y] = centreOf(el),
+          [jx = "0px", jy = "0px"] = (getComputedStyle(el).translate.replace("none", "") || "0px").split(" ");
+        el.style.setProperty("--jx", jx);
+        el.style.setProperty("--jy", jy);
+        el.style.setProperty("--jump", (calm ? 16 : rand(160, 320)) + "px");
+        el.style.animationDelay = Math.min(300, Math.hypot(x - ox, y - oy) * 0.18) + "ms";
+        el.classList.remove("jumping");
+        void el.offsetWidth;
+        el.classList.add("jumping");
+      });
+      setTimeout(() => shake(500, 14), 950); // everything lands: thud
+      setTimeout(() => things.forEach((el) => el.classList.remove("jumping")), 1500);
+      for (let i = 0; i < (calm ? 40 : 160); i++) {
+        const a = rand(0, TAU),
+          v = rand(4, 26);
+        dust.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(4, 16), life: 1, d: rand(0.008, 0.02) });
+      }
+    }, hit);
+    loop(3600, (t) => {
+      if (t < hit) {
+        // wind-up: speed lines rushing in to the centre
+        const k = t / hit;
+        g.fillStyle = `rgba(4, 14, 32, ${0.35 * k})`;
+        g.fillRect(0, 0, W, H);
+        g.fillStyle = `rgba(255, 255, 255, ${0.55 * k})`;
+        for (let i = 0; i < 70; i++) {
+          const a = rand(0, TAU),
+            r0 = rand(0.25, 0.55) * reach * (1 - k * 0.5),
+            w = rand(0.004, 0.014);
+          g.beginPath();
+          g.moveTo(cx + Math.cos(a - w) * reach, cy + Math.sin(a - w) * reach);
+          g.lineTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+          g.lineTo(cx + Math.cos(a + w) * reach, cy + Math.sin(a + w) * reach);
+          g.fill();
+        }
+        return;
+      }
+      const s = t - hit;
+      // white flash
+      if (s < 420) {
+        g.fillStyle = `rgba(255, 252, 235, ${1 - s / 420})`;
+        g.fillRect(0, 0, W, H);
+      }
+      // rings of air blasting out across the whole screen
+      for (const [lag, width, colour] of [
+        [0, 60, "255, 226, 110"],
+        [120, 30, "255, 255, 255"],
+        [260, 44, "120, 170, 255"],
+        [420, 18, "255, 80, 70"],
       ]) {
-        const k = Math.max(0, (t - lag) / 900);
+        const k = (s - lag) / 1300;
         if (k <= 0 || k >= 1) continue;
-        const r = reach * (1 - (1 - k) ** 3);
-        g.strokeStyle = `rgba(255, 236, 140, ${0.75 * (1 - k)})`;
-        g.lineWidth = width * (1 - k * 0.6);
+        g.strokeStyle = `rgba(${colour}, ${0.85 * (1 - k)})`;
+        g.lineWidth = width * (1 - k * 0.5);
         g.beginPath();
-        g.arc(cx, cy, r, 0, Math.PI * 2);
-        g.stroke();
-        g.strokeStyle = `rgba(255, 255, 255, ${0.6 * (1 - k)})`;
-        g.lineWidth = 2;
+        g.arc(ox, oy, reach * (1 - (1 - k) ** 3), 0, TAU);
         g.stroke();
       }
-      if (t < 160) {
-        g.fillStyle = `rgba(255, 245, 200, ${0.35 * (1 - t / 160)})`;
-        g.fillRect(0, 0, W, H);
+      // wind streaks
+      if (s < 1600) {
+        g.strokeStyle = `rgba(255, 255, 255, ${0.5 * (1 - s / 1600)})`;
+        g.lineWidth = 2;
+        for (let i = 0; i < 24; i++) {
+          const y = rand(0, H),
+            x = rand(-200, W);
+          g.beginPath();
+          g.moveTo(x, y);
+          g.lineTo(x + rand(120, 320), y);
+          g.stroke();
+        }
+      }
+      for (const p of dust) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy = p.vy * 0.96 + 0.12;
+        p.life -= p.d;
+        if (p.life <= 0) continue;
+        g.fillStyle = `rgba(235, 220, 190, ${0.7 * p.life})`;
+        g.beginPath();
+        g.arc(p.x, p.y, p.r * (1.6 - p.life * 0.6), 0, TAU);
+        g.fill();
       }
     });
   }
@@ -177,129 +209,165 @@
     }
     return pts;
   }
-  function drawBolt(pts, a) {
+  function drawBolt(pts, a, wide) {
     g.beginPath();
     pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
     g.lineJoin = "round";
     g.shadowColor = "#3dff9a";
-    g.shadowBlur = 18;
-    g.strokeStyle = `rgba(61, 255, 154, ${0.55 * a})`;
-    g.lineWidth = 6;
+    g.shadowBlur = 26;
+    g.strokeStyle = `rgba(61, 255, 154, ${0.6 * a})`;
+    g.lineWidth = wide;
     g.stroke();
     g.shadowBlur = 0;
-    g.strokeStyle = `rgba(235, 255, 240, ${a})`;
-    g.lineWidth = 1.8;
+    g.strokeStyle = `rgba(240, 255, 245, ${a})`;
+    g.lineWidth = wide / 3.5;
     g.stroke();
   }
   function lightning() {
     let bolts = [],
+      sparks = [],
       last = 0;
-    loop(
-      5200,
-      (t, k) => {
-        const [px, py] = pointer || centreOf(note),
-          fade = k > 0.85 ? (1 - k) / 0.15 : 1;
-        if (t - last > 55) {
-          last = t;
-          bolts = bolts.filter((b) => t - b.t < 160);
-          // around the cursor
-          for (let i = 0; i < 4; i++) {
-            const a = rand(0, Math.PI * 2),
-              len = rand(70, 180);
-            bolts.push({ t, p: bolt(px, py, px + Math.cos(a) * len, py + Math.sin(a) * len, len / 3) });
-          }
-          // across the mat now and then
-          if (Math.random() < 0.55) {
-            const x = rand(0, W);
-            bolts.push({ t, p: bolt(x, rand(0, H * 0.3), x + rand(-200, 200), rand(H * 0.5, H), 90) });
-          }
+    const edge = () => {
+      const side = (Math.random() * 4) | 0;
+      return side === 0 ? [rand(0, W), -20] : side === 1 ? [W + 20, rand(0, H)] : side === 2 ? [rand(0, W), H + 20] : [-20, rand(0, H)];
+    };
+    shout("FULL COWL!", "#3dff9a", "#0f241a", 2600);
+    shake(400, 8);
+    loop(6000, (t, k) => {
+      const [px, py] = pointer || centreOf(from),
+        fade = fadeOut(k);
+      // green glow at the edges of the screen, pulsing
+      const pulse = 0.25 + 0.12 * Math.sin(t / 90);
+      const v = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2);
+      v.addColorStop(0, "rgba(61, 255, 154, 0)");
+      v.addColorStop(1, `rgba(61, 255, 154, ${pulse * fade})`);
+      g.fillStyle = v;
+      g.fillRect(0, 0, W, H);
+      if (t - last > 60) {
+        last = t;
+        bolts = bolts.filter((b) => t - b.t < 180);
+        // big bolts across the whole screen
+        for (let i = 0; i < (calm ? 1 : 3); i++) {
+          const [x1, y1] = edge(),
+            [x2, y2] = Math.random() < 0.5 ? edge() : [px, py];
+          bolts.push({ t, w: 11, p: bolt(x1, y1, x2, y2, Math.hypot(x2 - x1, y2 - y1) / 5) });
         }
-        // a green glow around the cursor
-        const glow = g.createRadialGradient(px, py, 0, px, py, 130);
-        glow.addColorStop(0, `rgba(61, 255, 154, ${0.28 * fade})`);
-        glow.addColorStop(1, "rgba(61, 255, 154, 0)");
-        g.fillStyle = glow;
-        g.fillRect(px - 130, py - 130, 260, 260);
-        for (const b of bolts) drawBolt(b.p, fade * (1 - (t - b.t) / 160));
-      },
-    );
+        // crackling around the cursor
+        for (let i = 0; i < 5; i++) {
+          const a = rand(0, TAU),
+            len = rand(80, 220);
+          bolts.push({ t, w: 7, p: bolt(px, py, px + Math.cos(a) * len, py + Math.sin(a) * len, len / 3) });
+        }
+        for (let i = 0; i < 6; i++) sparks.push({ x: px, y: py, vx: rand(-9, 9), vy: rand(-9, 9), life: 1 });
+        // a flash now and then
+        if (Math.random() < 0.08 && k < 0.8) bolts.push({ t, flash: true });
+      }
+      const glow = g.createRadialGradient(px, py, 0, px, py, 220);
+      glow.addColorStop(0, `rgba(61, 255, 154, ${0.35 * fade})`);
+      glow.addColorStop(1, "rgba(61, 255, 154, 0)");
+      g.fillStyle = glow;
+      g.fillRect(px - 220, py - 220, 440, 440);
+      for (const b of bolts) {
+        const a = fade * (1 - (t - b.t) / 180);
+        if (b.flash) {
+          g.fillStyle = `rgba(200, 255, 225, ${0.3 * a})`;
+          g.fillRect(0, 0, W, H);
+        } else drawBolt(b.p, a, b.w);
+      }
+      g.fillStyle = "#eafff2";
+      for (const s of sparks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 0.06;
+        if (s.life > 0) g.fillRect(s.x, s.y, 3 * s.life + 1, 3 * s.life + 1);
+      }
+      sparks = sparks.filter((s) => s.life > 0);
+    });
   }
 
-  /* ---------- Bakugo: click for explosions ---------- */
+  /* ---------- Bakugo: explosions ---------- */
   function explosions() {
     let bits = [],
       flashes = [];
-    const boom = (x, y) => {
-      flashes.push({ x, y, t: performance.now() });
-      for (let i = 0; i < 46; i++) {
-        const a = rand(0, Math.PI * 2),
-          v = rand(2, 12);
+    const big = Math.max(1, Math.min(W, H) / 700);
+    const boom = (x, y, size = 1) => {
+      const z = size * big;
+      flashes.push({ x, y, t: performance.now(), r: 320 * z });
+      for (let i = 0; i < (calm ? 30 : 90); i++) {
+        const a = rand(0, TAU),
+          v = rand(3, 22) * z;
         bits.push({
           x,
           y,
           vx: Math.cos(a) * v,
           vy: Math.sin(a) * v,
-          r: rand(4, 12),
+          r: rand(7, 24) * z,
           life: 1,
-          decay: rand(0.018, 0.04),
-          c: pick(["255,246,190", "255,190,60", "255,120,30", "230,60,20"]),
+          decay: rand(0.014, 0.032),
+          c: pick(["255,248,200", "255,200,70", "255,130,30", "235,70,20"]),
         });
       }
-      for (let i = 0; i < 14; i++)
+      for (let i = 0; i < 26; i++)
         bits.push({
-          x: x + rand(-14, 14),
-          y: y + rand(-14, 14),
-          vx: rand(-1.2, 1.2),
-          vy: rand(-2.6, -0.6),
-          r: rand(8, 18),
+          x: x + rand(-30, 30) * z,
+          y: y + rand(-30, 30) * z,
+          vx: rand(-2.5, 2.5) * z,
+          vy: rand(-4, -0.5) * z,
+          r: rand(18, 40) * z,
           life: 1,
-          decay: rand(0.008, 0.016),
+          decay: rand(0.006, 0.012),
           smoke: true,
         });
-      shake(240, 8);
+      shake(380, 16 * size);
     };
     const tap = (e) => {
       e.preventDefault();
-      boom(e.clientX, e.clientY);
+      boom(e.clientX, e.clientY, 1);
     };
+    shout("HOWITZER IMPACT!", "#ff8a1f", "#141414", 2600);
     fx.classList.add("live");
     fx.addEventListener("pointerdown", tap);
-    boom(...centreOf(note));
+    // a chain of explosions across the screen, then a big one in the middle
+    const chain = calm ? 3 : 9;
+    for (let i = 0; i < chain; i++)
+      setTimeout(() => boom(rand(0.08, 0.92) * W, rand(0.1, 0.9) * H, rand(0.7, 1.1)), i * 110);
+    setTimeout(() => boom(W / 2, H / 2, 1.8), chain * 110 + 120);
     loop(
-      7000,
+      8000,
       (t, k) => {
         const now = performance.now();
         for (const f of flashes) {
-          const a = 1 - (now - f.t) / 220;
+          const a = 1 - (now - f.t) / 260;
           if (a <= 0) continue;
-          const glow = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, 120);
-          glow.addColorStop(0, `rgba(255, 250, 220, ${a})`);
-          glow.addColorStop(1, "rgba(255, 160, 40, 0)");
+          const glow = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+          glow.addColorStop(0, `rgba(255, 250, 225, ${a})`);
+          glow.addColorStop(0.4, `rgba(255, 170, 50, ${0.7 * a})`);
+          glow.addColorStop(1, "rgba(255, 120, 30, 0)");
           g.fillStyle = glow;
-          g.fillRect(f.x - 120, f.y - 120, 240, 240);
+          g.fillRect(f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
         }
-        flashes = flashes.filter((f) => now - f.t < 220);
+        flashes = flashes.filter((f) => now - f.t < 260);
         for (const b of bits) {
           b.x += b.vx;
           b.y += b.vy;
-          b.vx *= 0.93;
-          b.vy = b.vy * 0.93 + (b.smoke ? -0.02 : 0.05);
+          b.vx *= 0.92;
+          b.vy = b.vy * 0.92 + (b.smoke ? -0.03 : 0.08);
           b.life -= b.decay;
+          if (b.life <= 0) continue;
           if (b.smoke) {
-            b.r += 0.35;
-            g.fillStyle = `rgba(70, 64, 60, ${0.3 * b.life})`;
+            b.r += 0.6;
+            g.fillStyle = `rgba(60, 54, 50, ${0.38 * b.life})`;
           } else {
             g.globalCompositeOperation = "lighter";
             g.fillStyle = `rgba(${b.c}, ${b.life})`;
           }
           g.beginPath();
-          g.arc(b.x, b.y, b.smoke ? b.r : b.r * (0.4 + b.life * 0.6), 0, Math.PI * 2);
+          g.arc(b.x, b.y, b.smoke ? b.r : b.r * (0.4 + b.life * 0.6), 0, TAU);
           g.fill();
           g.globalCompositeOperation = "source-over";
         }
         bits = bits.filter((b) => b.life > 0);
-        // when the time is nearly up, stop taking clicks
-        if (k > 0.9) fx.classList.remove("live");
+        if (k > 0.88) fx.classList.remove("live"); // nearly over: stop taking clicks
       },
       () => fx.removeEventListener("pointerdown", tap),
     );
@@ -308,18 +376,18 @@
   /* ---------- Shoto: ice on the left, fire on the right ---------- */
   function iceAndFire() {
     const half = W / 2,
-      grow = 1500, // ms for the frost to reach the middle
+      grow = 1300,
       speed = half / grow,
-      lines = [];
-    // frost: branching crystals growing in from the left edge
+      lines = [],
+      shards = [];
     function branch(x, y, a, len, t, depth) {
-      if (lines.length > 2500) return;
+      if (lines.length > 3500) return;
       for (let s = 0; s < 6 && x < half && y > -40 && y < H + 40; s++) {
         const nx = x + Math.cos(a) * len,
           ny = y + Math.sin(a) * len;
         lines.push([x, y, nx, ny, t, t + len / speed, depth]);
         t += len / speed;
-        if (depth < 3 && Math.random() < 0.55) branch(nx, ny, a + pick([-1, 1]) * rand(0.9, 1.2), len * 0.6, t, depth + 1);
+        if (depth < 3 && Math.random() < 0.6) branch(nx, ny, a + pick([-1, 1]) * rand(0.9, 1.2), len * 0.6, t, depth + 1);
         x = nx;
         y = ny;
         a += rand(-0.25, 0.25);
@@ -327,92 +395,102 @@
       }
       if (depth === 0 && x < half && y > -40 && y < H + 40) branch(x, y, a, len, t, 0);
     }
-    for (let i = 0; i < Math.max(8, H / 55); i++) branch(0, rand(0, H), rand(-0.5, 0.5), rand(26, 44), rand(0, 300), 0);
+    for (let i = 0; i < Math.max(12, H / 40); i++) branch(0, rand(0, H), rand(-0.5, 0.5), rand(30, 52), rand(0, 250), 0);
+    // big ice spikes bursting up from the bottom of the left half
+    for (let i = 0; i < 9; i++) {
+      const x = rand(0.03, 0.95) * half,
+        h = rand(0.25, 0.6) * H;
+      shards.push({ x, w: rand(30, 70), h, t: rand(150, 900) });
+    }
     let flames = [];
-    const ms = 6500;
-    loop(ms, (t, k) => {
-      const fade = k > 0.85 ? (1 - k) / 0.15 : 1,
+    shout("HALF-COLD<br />HALF-HOT!", "#fff", "#1b2f6b", 3200, true);
+    shake(500, 10);
+    loop(7000, (t, k) => {
+      const fade = fadeOut(k),
         reach = Math.min(1, t / grow);
-      // icy wash over the left half
+      // ice: a cold wash over the left half
       const ice = g.createLinearGradient(0, 0, half, 0);
-      ice.addColorStop(0, `rgba(225, 242, 255, ${0.55 * fade})`);
-      ice.addColorStop(Math.max(0.01, reach * 0.95), `rgba(190, 225, 255, ${0.3 * fade})`);
-      ice.addColorStop(Math.min(1, reach * 0.95 + 0.05), "rgba(190, 225, 255, 0)");
+      ice.addColorStop(0, `rgba(230, 245, 255, ${0.75 * fade})`);
+      ice.addColorStop(Math.max(0.01, reach * 0.9), `rgba(185, 222, 255, ${0.5 * fade})`);
+      ice.addColorStop(Math.min(1, reach * 0.9 + 0.1), "rgba(185, 222, 255, 0)");
       g.fillStyle = ice;
       g.fillRect(0, 0, half, H);
+      for (const s of shards) {
+        const p = Math.min(1, Math.max(0, (t - s.t) / 350)),
+          top = H - s.h * (1 - (1 - p) ** 3);
+        if (p <= 0) continue;
+        g.beginPath();
+        g.moveTo(s.x - s.w / 2, H);
+        g.lineTo(s.x, top);
+        g.lineTo(s.x + s.w / 2, H);
+        g.fillStyle = `rgba(215, 240, 255, ${0.85 * fade})`;
+        g.fill();
+        g.beginPath();
+        g.moveTo(s.x, top);
+        g.lineTo(s.x + s.w / 2, H);
+        g.lineTo(s.x + s.w * 0.1, H);
+        g.fillStyle = `rgba(150, 200, 240, ${0.6 * fade})`;
+        g.fill();
+      }
       g.lineCap = "round";
       for (const [x1, y1, x2, y2, s, e, d] of lines) {
         if (t < s) continue;
         const p = Math.min(1, (t - s) / (e - s));
-        g.strokeStyle = `rgba(255, 255, 255, ${(0.9 - d * 0.18) * fade})`;
-        g.lineWidth = 2.4 - d * 0.5;
+        g.strokeStyle = `rgba(255, 255, 255, ${(0.95 - d * 0.18) * fade})`;
+        g.lineWidth = 3 - d * 0.6;
         g.beginPath();
         g.moveTo(x1, y1);
         g.lineTo(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p);
         g.stroke();
       }
-      // warm glow and flames rising up the right half
-      const heat = g.createLinearGradient(0, H, 0, H * 0.35);
-      heat.addColorStop(0, `rgba(255, 110, 30, ${0.38 * fade * Math.min(1, t / 600)})`);
-      heat.addColorStop(1, "rgba(255, 110, 30, 0)");
+      // fire: heat over the right half and flames rising all the way up
+      const heat = g.createLinearGradient(0, H, 0, 0);
+      heat.addColorStop(0, `rgba(255, 100, 20, ${0.6 * fade * Math.min(1, t / 500)})`);
+      heat.addColorStop(1, `rgba(255, 60, 20, ${0.18 * fade * Math.min(1, t / 500)})`);
       g.fillStyle = heat;
       g.fillRect(half, 0, W - half, H);
       if (k < 0.85)
-        for (let i = 0; i < (calm ? 3 : 9); i++)
-          flames.push({
-            x: rand(half + 10, W - 10),
-            y: H + 10,
-            vy: rand(-7, -3),
-            r: rand(18, 42),
-            life: 1,
-            decay: rand(0.008, 0.016),
-            wob: rand(0, 6),
-          });
+        for (let i = 0; i < (calm ? 3 : 11); i++)
+          flames.push({ x: rand(half + 8, W - 8), y: H + 30, vy: rand(-12, -5), r: rand(30, 80), life: 1, decay: rand(0.007, 0.014), wob: rand(0, 6) });
       g.globalCompositeOperation = "lighter";
       for (const f of flames) {
         f.y += f.vy;
         f.life -= f.decay;
         if (f.life <= 0) continue;
-        const x = f.x + Math.sin(t / 120 + f.wob) * 6,
-          r = f.r * f.life,
-          c = f.life > 0.6 ? "255, 214, 90" : f.life > 0.3 ? "255, 120, 30" : "200, 40, 20";
+        const x = f.x + Math.sin(t / 110 + f.wob) * 10,
+          r = f.r * (0.4 + f.life * 0.6),
+          c = f.life > 0.65 ? "255, 220, 110" : f.life > 0.35 ? "255, 120, 30" : "200, 40, 20";
         const glow = g.createRadialGradient(x, f.y, 0, x, f.y, r);
-        glow.addColorStop(0, `rgba(${c}, ${0.55 * f.life})`);
+        glow.addColorStop(0, `rgba(${c}, ${0.42 * f.life * fade})`);
         glow.addColorStop(1, `rgba(${c}, 0)`);
         g.fillStyle = glow;
         g.fillRect(x - r, f.y - r, r * 2, r * 2);
       }
       g.globalCompositeOperation = "source-over";
-      flames = flames.filter((f) => f.life > 0 && f.x > half);
+      flames = flames.filter((f) => f.life > 0);
+      // where ice meets fire: a bright seam
+      const seam = g.createLinearGradient(half - 24, 0, half + 24, 0);
+      seam.addColorStop(0, "rgba(190, 230, 255, 0)");
+      seam.addColorStop(0.5, `rgba(255, 255, 255, ${0.7 * fade * reach})`);
+      seam.addColorStop(1, "rgba(255, 140, 60, 0)");
+      g.fillStyle = seam;
+      g.fillRect(half - 24, 0, 48, H);
     });
   }
 
-  /* ---------- ways to set it off ---------- */
+  const powers = { allmight: smash, deku: lightning, bakugo: explosions, shoto: iceAndFire };
+  pins.forEach((pin) =>
+    pin.addEventListener("click", () => {
+      if (busy) return;
+      busy = true;
+      from = pin;
+      size();
+      fx.classList.add("on");
+      pin.classList.add("charged");
+      powers[pin.dataset.power]();
+    }),
+  );
   addEventListener("pointermove", (e) => (pointer = [e.clientX, e.clientY]), { passive: true });
   addEventListener("pointerdown", (e) => (pointer = [e.clientX, e.clientY]), { passive: true });
   addEventListener("resize", () => busy && size());
-
-  let typed = "";
-  addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, [contenteditable]")) return;
-    if (!/^[a-z]$/i.test(e.key)) return;
-    typed = (typed + e.key.toUpperCase()).slice(-9);
-    if (typed === "PLUSULTRA") {
-      typed = "";
-      fire();
-    }
-  });
-
-  // 10 clicks in a row, each less than a second after the last
-  let taps = 0,
-    lastTap = 0;
-  note.addEventListener("click", () => {
-    const now = performance.now();
-    taps = now - lastTap < 1000 ? taps + 1 : 1;
-    lastTap = now;
-    if (taps >= 10) {
-      taps = 0;
-      fire();
-    }
-  });
 })();
