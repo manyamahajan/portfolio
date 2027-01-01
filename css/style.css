@@ -2040,7 +2040,7 @@ dialog button {
   }
   .subnotes .note {
     width: min(210px, 52vw);
-    margin: -16vw 0 0;
+    margin: -7vw 0 0;
   }
   .subnotes .note:first-child {
     margin-top: 0;
