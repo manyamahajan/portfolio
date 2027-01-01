@@ -11,4 +11,5 @@ const ME = {
   github: "https://github.com/manyamahajan",
   linkedin: "",
   substack: "https://coolshitexplained.substack.com/",
+  instagram: "https://www.instagram.com/manyam.png/", // the art account, on the Graphic Design page
 };
