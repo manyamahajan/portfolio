@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=93b8d7cd" />
     <link rel="stylesheet" href="css/objects.css?v=dfbc24a3" />
 
-    <link rel="stylesheet" href="css/style.css?v=5920e9f1" />
+    <link rel="stylesheet" href="css/style.css?v=ecfb34d0" />
   </head>
 
   <body>
@@ -904,6 +904,93 @@ function drawShape(x, y, type) {
 function mousePressed() {
   redraw();
 } // end of mousePressed function</pre>
+              </details>
+            </article>
+
+            <article class="art" data-sketch="quarters" data-title="Quarter circles, a generative picture" data-v="88f89301">
+              <button class="art-view" type="button" aria-label="Make a new picture"></button>
+              <div class="art-side">
+                <h3>Quarter circles</h3>
+                <p>
+                  One shape, a quarter circle, repeated across the whole square. The colours run in
+                  diagonal stripes and chance decides which way each piece turns. Click the picture for
+                  a new one.
+                </p>
+                <form autocomplete="off">
+                  <fieldset>
+                    <legend>Colours</legend>
+                    <label title="Neon"
+                      ><input type="radio" name="palette" value="0" aria-label="Neon" checked /><span
+                        ><i style="background: #14041f"></i><i style="background: #f21fc4"></i><i style="background: #19a9f2"></i><i style="background: #ff8a1f"></i></span
+                      ></label
+                    >
+                    <label title="Poster"
+                      ><input type="radio" name="palette" value="1" aria-label="Poster" /><span
+                        ><i style="background: #f4ecdf"></i><i style="background: #e63946"></i><i style="background: #1d3557"></i><i style="background: #f4a261"></i></span
+                      ></label
+                    >
+                    <label title="Lime"
+                      ><input type="radio" name="palette" value="2" aria-label="Lime" /><span
+                        ><i style="background: #071f1c"></i><i style="background: #c6f432"></i><i style="background: #ff6f91"></i><i style="background: #29c7f0"></i></span
+                      ></label
+                    >
+                  </fieldset>
+                  <label class="slide"
+                    ><span>Grid</span><output>10</output
+                    ><input type="range" name="grid" min="3" max="20" value="10"
+                  /></label>
+                </form>
+                <div class="art-do">
+                  <button type="button" data-do="new">New picture</button
+                  ><button type="button" data-do="save">Save picture</button
+                  ><button type="button" data-do="reset">Reset controls</button>
+                </div>
+              </div>
+              <details>
+                <summary>See the code</summary>
+                <p>My original p5.js sketch. The controls on this page were added to it.</p>
+                <pre class="code" tabindex="0">const SIZE = 60;
+const COLORS = ["#f21fc4", "#19a9f2", "#ff8a1f"];
+
+function setup() {
+  createCanvas(600, 600);
+  noStroke();
+  noLoop();
+}
+
+function draw() {
+  background("#14041f");
+
+  for (let x = 0; x &lt; 10; x++) {
+    for (let y = 0; y &lt; 10; y++) {
+      const turn = random([0,1,2,3]);                        // THE RULE: change this line
+      fill(COLORS[(x + y) % 3]);             // colors go in diagonal stripes
+      drawTile(x, y, turn);
+    }
+  }
+}
+
+// One tile: a quarter circle
+function drawTile(x, y, turn) {
+  push();
+  translate(x * SIZE + SIZE / 2, y * SIZE + SIZE / 2); // middle of the spot
+  scale(SIZE);
+  rotate(turn * HALF_PI);
+  arc(-0.5, 0.5, 2, 2, -HALF_PI, 0);
+  pop();
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt; width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt; height) {
+    seed = floor(random(100000) + millis());
+    redraw();
+  }
+}
+
+// S = save
+function keyPressed() {
+  if (key === "s") saveCanvas("my-art", "png");
+}</pre>
               </details>
             </article>
 

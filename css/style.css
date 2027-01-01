@@ -1127,6 +1127,11 @@ a.note:hover b {
   gap: 36px 48px;
   align-items: start;
 }
+.art + .art {
+  margin-top: 44px;
+  padding-top: 64px;
+  border-top: 1px solid var(--rule);
+}
 .art-view {
   display: block;
   width: 100%;
