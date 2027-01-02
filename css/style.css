@@ -1365,6 +1365,47 @@ a.note:hover b {
 .project.lead .body p {
   margin-top: 0;
 }
+/* the engineering notebook: its cover lying on the page, which opens the PDF */
+.booklet {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 26px 0 8px 6px;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.booklet img {
+  flex: none;
+  width: 148px;
+  height: auto;
+  rotate: -3deg;
+  border-radius: 2px 5px 5px 2px;
+  box-shadow:
+    3px 2px 0 -1px #e9e9e4,
+    5px 3px 0 -1px #cfd2d4,
+    0 0 1px rgba(0, 0, 0, 0.5),
+    8px 11px 18px rgba(4, 14, 32, 0.34);
+  transition:
+    rotate 0.2s ease-out,
+    scale 0.2s ease-out;
+}
+.booklet:is(:hover, :focus-visible) img {
+  rotate: 0deg;
+  scale: 1.04;
+}
+.booklet b {
+  display: table;
+  margin-bottom: 8px;
+  font: 800 22px/1.2 var(--display);
+  letter-spacing: -0.03em;
+  border-bottom: 4px solid var(--accent);
+}
+.booklet small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -1775,6 +1816,12 @@ dialog button {
   .art {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
+  }
+  .booklet {
+    gap: 20px;
+  }
+  .booklet img {
+    width: 116px;
   }
   .tidy {
     display: none; /* the phone layout has few objects, all clear of the notes */
