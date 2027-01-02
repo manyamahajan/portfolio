@@ -1495,6 +1495,9 @@ a.shot {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 2.45;
+  object-fit: cover;
+  object-position: 50% 68%; /* keeps INDIA, the flag and the team in view */
 }
 .project .wide figcaption {
   margin-top: 14px;
