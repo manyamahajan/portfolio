@@ -1472,21 +1472,6 @@ a.shot {
   aspect-ratio: 3/4;
   align-self: start;
 }
-.project.lead .s-wheel {
-  width: 88%;
-  left: -12%;
-  top: -3%;
-}
-.project.lead .s-board {
-  width: 74%;
-  left: 27%;
-  top: 41%;
-}
-.project.lead .s-wires {
-  width: 62%;
-  left: 3%;
-  top: 74%;
-}
 .project.lead h3 {
   font-size: 34px;
 }
@@ -2148,22 +2133,7 @@ dialog button {
     font-size: 15.5px;
   }
   .project.lead .shot {
-    aspect-ratio: 2;
-  }
-  .project.lead .s-wheel {
-    width: 48%;
-    left: 0;
-    top: -6%;
-  }
-  .project.lead .s-board {
-    width: 40%;
-    left: 36%;
-    top: 4%;
-  }
-  .project.lead .s-wires {
-    width: 34%;
-    left: 67%;
-    top: 24%;
+    aspect-ratio: 1;
   }
   .project.lead h3 {
     font-size: 30px;
