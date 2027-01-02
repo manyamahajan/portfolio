@@ -1590,6 +1590,12 @@ a.note:hover b {
 .piece.wide button {
   aspect-ratio: 99/70;
 }
+/* a single design in the last row sits in the middle */
+@media (min-width: 821px) {
+  .piece.last {
+    grid-column: 3 / span 2;
+  }
+}
 .piece.square button {
   aspect-ratio: 1;
 }
