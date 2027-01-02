@@ -1162,33 +1162,33 @@ a.note:hover b {
   color: var(--soft);
   margin-bottom: 18px;
 }
-/* Aerovate: the project page with its video */
+/* Aerovate and FlowSync: the project pages */
 .aero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
   gap: 30px 56px;
   align-items: start;
 }
-#p-aerovate .sheet h3 {
+:is(#p-aerovate, #p-flowsync) .sheet h3 {
   margin: 52px 0 14px;
 }
-#p-aerovate .aero h3 {
+:is(#p-aerovate, #p-flowsync) .aero h3 {
   margin-top: 34px;
 }
-#p-aerovate .aero p {
+:is(#p-aerovate, #p-flowsync) .aero p {
   margin: 16px 0;
 }
-#p-aerovate figure {
+:is(#p-aerovate, #p-flowsync) figure {
   margin: 0;
 }
-#p-aerovate figcaption {
+:is(#p-aerovate, #p-flowsync) figcaption {
   margin-top: 10px;
   color: var(--soft);
   font-size: 13px;
   line-height: 1.5;
 }
-#p-aerovate img,
-#p-aerovate video {
+:is(#p-aerovate, #p-flowsync) img,
+:is(#p-aerovate, #p-flowsync) video {
   display: block;
   width: 100%;
   height: auto;
@@ -1229,7 +1229,7 @@ a.note:hover b {
   grid-template-columns: repeat(3, 1fr);
   gap: 30px 24px;
 }
-#p-aerovate .app img {
+:is(#p-aerovate, #p-flowsync) .app img {
   border: 1px solid var(--rule);
   border-radius: 14px;
   box-sizing: border-box;
@@ -1240,10 +1240,20 @@ a.note:hover b {
 .inside figure + .facts {
   margin-top: 0;
 }
-#p-aerovate .small {
+:is(#p-aerovate, #p-flowsync) .small {
   margin-top: 16px;
   color: var(--soft);
   font-size: 13px;
+}
+#p-flowsync .after {
+  margin-top: 22px;
+}
+#p-flowsync .tallpic img {
+  max-width: 300px;
+}
+#p-flowsync .sketches img {
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 .sketches {
   display: grid;
@@ -1254,12 +1264,15 @@ a.note:hover b {
   display: block;
   border: 1px solid var(--rule);
 }
-#p-aerovate .shots img {
+:is(#p-aerovate, #p-flowsync) .shots img {
   aspect-ratio: 1;
   object-fit: cover;
 }
 .wrong {
   padding-left: 1.2em;
+}
+ol.wrong {
+  padding-left: 1.9em;
 }
 .wrong li {
   margin: 8px 0;
@@ -1433,6 +1446,9 @@ a.shot {
   display: block;
   aspect-ratio: 1;
   align-self: start;
+}
+a.shot.two {
+  aspect-ratio: 728/640;
 }
 .shot > img {
   display: block;

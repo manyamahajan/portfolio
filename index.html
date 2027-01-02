@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=93b8d7cd" />
     <link rel="stylesheet" href="css/objects.css?v=0808b68e" />
 
-    <link rel="stylesheet" href="css/style.css?v=de6c77d5" />
+    <link rel="stylesheet" href="css/style.css?v=ec589129" />
   </head>
 
   <body>
@@ -548,10 +548,14 @@
             </article>
 
             <article class="project">
-              <div class="shot">
-                <i class="sprite s-board" style="width: 78%; left: -4%; top: -3%"></i
-                ><i class="sprite s-wires" style="width: 56%; left: 46%; top: 34%"></i>
-              </div>
+              <a class="shot two" href="#flowsync" aria-label="FlowSync: see the project"
+                ><img
+                  src="images/flowsync/cover.webp"
+                  alt="Both sides of the FlowSync bottle, with its sensors, screen and wires"
+                  width="728"
+                  height="640"
+                  loading="lazy"
+              /></a>
               <div>
                 <h3>FlowSync</h3>
                 <p>
@@ -572,6 +576,7 @@
                     Best Entrepreneur Award and top 50 teams nationwide, Vigyantram, IIT Delhi
                   </dd>
                 </dl>
+                <p class="find"><a class="go" href="#flowsync">See the project</a></p>
               </div>
             </article>
 
@@ -751,7 +756,9 @@
               <time>2024</time>
               <div>
                 <h3>FlowSync</h3>
-                <p class="where">C++ on Arduino, with Bluetooth</p>
+                <p class="where">
+                  C++ on Arduino, with Bluetooth. <a href="#flowsync">See the project</a>.
+                </p>
                 <ul>
                   <li>Tracks pH, turbidity, water level and temperature inside a water bottle.</li>
                   <li>Sends the data to a phone app, which reminds you to drink and refill.</li>
@@ -1057,6 +1064,109 @@ function keyPressed() {
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
               ><a class="go" href="#programming">Back to Programming</a>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     FLOWSYNC (opened from the FlowSync project on the Robotics page)
+     Pictures are in images/flowsync
+     ===================================================================== -->
+      <section class="page" id="p-flowsync" aria-label="FlowSync" style="--accent: var(--robotics)">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Sections">
+            <a class="home" href="#home"><span>Desk</span></a>
+            <a href="#robotics" style="--t: var(--flag-robotics)" aria-current="page"><span>Robotics</span></a>
+            <a href="#programming" style="--t: var(--flag-programming)"><span>Programming</span></a>
+            <a href="#design" style="--t: var(--flag-design)"
+              ><span><b class="long">Graphic </b>Design</span></a
+            >
+            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
+          </nav>
+          <div class="sheet">
+            <p class="crumb"><a href="#robotics">Robotics</a> / FlowSync</p>
+            <div class="aero">
+              <div>
+                <h2 tabindex="-1">FlowSync</h2>
+                <p>
+                  A smart water bottle that checks whether your water is clean, keeps track of how
+                  much is left and reminds you to drink.
+                </p>
+                <dl class="facts">
+                  <dt>When</dt>
+                  <dd>Dec 2024</dd>
+                  <dt>Team</dt>
+                  <dd>Cyber Raptors: Krishiv Gupta, Aarav Ahuja, Manya Mahajan and Aarav Pal</dd>
+                  <dt>My part</dt>
+                  <dd>Team lead</dd>
+                  <dt>Results</dt>
+                  <dd>Best Entrepreneur Award and top 50 teams nationwide, Vigyantram, IIT Delhi</dd>
+                </dl>
+                <h3>The problem</h3>
+                <p>
+                  Many people do not drink enough water, and many cannot be sure that the water they
+                  have is safe. Most bottles help with neither. We wanted one that does both: it
+                  builds the habit of drinking and tells you about the water itself.
+                </p>
+              </div>
+              <figure class="clip">
+                <img src="images/flowsync/bottle.webp" alt="The FlowSync bottle with its sensor board fixed to the side and wires around the lid" width="360" height="640" />
+                <figcaption>The working prototype, with the pH board on the side</figcaption>
+              </figure>
+            </div>
+
+            <h3>How it works</h3>
+            <ol class="steps">
+              <li><b>Test</b>A pH sensor checks how acidic the water is, and a turbidity sensor checks how cloudy it is.</li>
+              <li><b>Measure</b>Other sensors read the water level and the temperature.</li>
+              <li><b>Show</b>A small screen on the bottle shows the results in plain words, such as "It's cloudy".</li>
+              <li><b>Remind</b>A phone app, linked by Bluetooth, tells you when to drink and refill.</li>
+            </ol>
+            <p class="after">The bottle can also heat the water.</p>
+
+            <h3>Testing the sensors</h3>
+            <div class="sketches">
+              <figure>
+                <img src="images/flowsync/display.webp" alt="A small screen on a breadboard reading Turbidity: 3, It's cloudy, and a temperature" width="636" height="800" loading="lazy" />
+                <figcaption>The screen showing turbidity and temperature</figcaption>
+              </figure>
+              <figure>
+                <img src="images/flowsync/temperature.webp" alt="A computer screen listing temperature readings of about 20 degrees Celsius from an Arduino Uno" width="560" height="552" loading="lazy" />
+                <figcaption>Live readings from the temperature sensor</figcaption>
+              </figure>
+            </div>
+
+            <h3>Fitting it all on a bottle</h3>
+            <div class="inside">
+              <div>
+                <p>
+                  The hardest part was fitting the sensors, the Arduino, the screen and all the wires
+                  on a small bottle without letting water reach them.
+                </p>
+                <ol class="wrong">
+                  <li>We marked where every wire and sensor would go.</li>
+                  <li>We made the holes for the wires with a soldering iron, for more control.</li>
+                  <li>We sealed the holes with hot glue and black electrical tape.</li>
+                  <li>We fixed the parts in place with adhesive mounts and Velcro.</li>
+                </ol>
+              </div>
+              <figure class="tallpic">
+                <img src="images/flowsync/bottle-screen.webp" alt="The other side of the bottle, with the screen and breadboard attached" width="360" height="640" loading="lazy" />
+                <figcaption>The other side, with the screen and breadboard</figcaption>
+              </figure>
+            </div>
+
+            <h3>What could come next</h3>
+            <ul class="wrong">
+              <li>Cleaning the water inside the bottle, with UV-C light or a better filter.</li>
+              <li>Reminders that change with your activity, your age and the weather.</li>
+            </ul>
+
+            <footer class="foot">
+              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
+                >manyamahajan2008@gmail.com</a
+              ><a class="go" href="#robotics">Back to Robotics</a>
             </footer>
           </div>
         </div>
@@ -1865,7 +1975,7 @@ function keyPressed() {
 
     <!-- config.js must come first and start.js last -->
     <script src="js/config.js?v=9239cc87"></script>
-    <script src="js/site.js?v=63ed7098"></script>
+    <script src="js/site.js?v=792ea60b"></script>
     <script src="js/desk.js?v=aa843431"></script>
     <script src="js/paint.js?v=f814dcb8"></script>
     <script src="js/robot.js?v=ad2fa274"></script>

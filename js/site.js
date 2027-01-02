@@ -30,6 +30,7 @@ const names = {
   about: "About me",
   robotics: "Robotics",
   aerovate: "Aerovate",
+  flowsync: "FlowSync",
   programming: "Programming",
   generative: "Generative Art",
   gamedev: "Game Development",
