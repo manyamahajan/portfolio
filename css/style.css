@@ -706,13 +706,9 @@ blockquote {
   line-height: 1.4;
   text-align: center;
 }
-/* About me: a photo with its words beside it */
+/* About me: a photo beside the intro, with its words underneath */
 .playing {
-  display: grid;
-  grid-template-columns: 380px minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-  margin: 0 0 64px;
+  margin: 8px 0 0;
 }
 .playing img {
   display: block;
@@ -720,9 +716,9 @@ blockquote {
   height: auto;
 }
 .playing figcaption {
-  max-width: 15em;
-  font: 800 30px/1.2 var(--display);
-  letter-spacing: -0.04em;
+  margin-top: 14px;
+  font: 800 19px/1.25 var(--display);
+  letter-spacing: -0.03em;
 }
 .find {
   display: flex;
@@ -1084,6 +1080,13 @@ a.note:hover b {
   gap: 56px;
   align-items: start;
   margin-bottom: 64px;
+}
+/* About me on an upright iPad: a narrower photo leaves room for the words */
+@media (min-width: 821px) and (max-width: 1000px) {
+  .head.intro {
+    grid-template-columns: 1fr 35%;
+    gap: 36px;
+  }
 }
 .head h2,
 .aero h2 {
@@ -2109,11 +2112,6 @@ dialog button {
     inset: auto !important;
     width: 116px;
     margin: 8px 0 20px var(--mx);
-  }
-  .playing {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    margin-bottom: 48px;
   }
   .playing figcaption {
     font-size: 22px;
