@@ -1406,6 +1406,7 @@ a.note:hover b {
 }
 a.shot {
   display: block;
+  aspect-ratio: 1;
   align-self: start;
 }
 .shot > img {
