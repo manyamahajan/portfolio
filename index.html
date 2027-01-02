@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=93b8d7cd" />
     <link rel="stylesheet" href="css/objects.css?v=0808b68e" />
 
-    <link rel="stylesheet" href="css/style.css?v=ec589129" />
+    <link rel="stylesheet" href="css/style.css?v=c61b62b5" />
   </head>
 
   <body>
@@ -548,12 +548,12 @@
             </article>
 
             <article class="project">
-              <a class="shot two" href="#flowsync" aria-label="FlowSync: see the project"
+              <a class="shot" href="#flowsync" aria-label="FlowSync: see the project"
                 ><img
-                  src="images/flowsync/cover.webp"
-                  alt="Both sides of the FlowSync bottle, with its sensors, screen and wires"
-                  width="728"
-                  height="640"
+                  src="images/flowsync/finished-square.webp"
+                  alt="The finished FlowSync bottle with its screen on, showing temperature, pH and volume"
+                  width="960"
+                  height="960"
                   loading="lazy"
               /></a>
               <div>
@@ -1111,8 +1111,8 @@ function keyPressed() {
                 </p>
               </div>
               <figure class="clip">
-                <img src="images/flowsync/bottle.webp" alt="The FlowSync bottle with its sensor board fixed to the side and wires around the lid" width="360" height="640" />
-                <figcaption>The working prototype, with the pH board on the side</figcaption>
+                <img src="images/flowsync/finished.webp" alt="The finished FlowSync bottle wrapped in black tape, its screen reading Clear, a temperature of 14.8 degrees, pH 7.1 and a volume of 615.2 ml" width="900" height="1200" />
+                <figcaption>The finished bottle. The screen reads: clear, 14.8 °C, pH 7.1, 615.2 ml</figcaption>
               </figure>
             </div>
 
@@ -1120,20 +1120,28 @@ function keyPressed() {
             <ol class="steps">
               <li><b>Test</b>A pH sensor checks how acidic the water is, and a turbidity sensor checks how cloudy it is.</li>
               <li><b>Measure</b>Other sensors read the water level and the temperature.</li>
-              <li><b>Show</b>A small screen on the bottle shows the results in plain words, such as "It's cloudy".</li>
+              <li><b>Show</b>A small screen on the bottle shows the results in plain words, such as "Clear" or "It's cloudy".</li>
               <li><b>Remind</b>A phone app, linked by Bluetooth, tells you when to drink and refill.</li>
             </ol>
             <p class="after">The bottle can also heat the water.</p>
 
-            <h3>Testing the sensors</h3>
+            <h3>From first tests to the finished bottle</h3>
             <div class="sketches">
               <figure>
                 <img src="images/flowsync/display.webp" alt="A small screen on a breadboard reading Turbidity: 3, It's cloudy, and a temperature" width="636" height="800" loading="lazy" />
-                <figcaption>The screen showing turbidity and temperature</figcaption>
+                <figcaption>An early test of the screen, with cloudy water</figcaption>
               </figure>
               <figure>
-                <img src="images/flowsync/temperature.webp" alt="A computer screen listing temperature readings of about 20 degrees Celsius from an Arduino Uno" width="560" height="552" loading="lazy" />
-                <figcaption>Live readings from the temperature sensor</figcaption>
+                <img src="images/flowsync/readings.webp" alt="A computer screen listing turbidity, temperature, pH and volume readings" width="1000" height="1000" loading="lazy" />
+                <figcaption>All the sensors reading at once: turbidity, temperature, pH and volume</figcaption>
+              </figure>
+              <figure>
+                <img src="images/flowsync/bottle.webp" alt="The bottle before it was wrapped, with the pH board and wires showing" width="360" height="640" loading="lazy" />
+                <figcaption>Before the tape: the pH board and wiring on the bottle</figcaption>
+              </figure>
+              <figure>
+                <img src="images/flowsync/screen-clear.webp" alt="Close-up of the finished screen reading Clear, 22.1 degrees, pH 7.1 and 615.1 ml" width="900" height="900" loading="lazy" />
+                <figcaption>The finished screen, showing that the water is clear</figcaption>
               </figure>
             </div>
 
@@ -1153,7 +1161,7 @@ function keyPressed() {
               </div>
               <figure class="tallpic">
                 <img src="images/flowsync/bottle-screen.webp" alt="The other side of the bottle, with the screen and breadboard attached" width="360" height="640" loading="lazy" />
-                <figcaption>The other side, with the screen and breadboard</figcaption>
+                <figcaption>An early version, with the screen and breadboard showing</figcaption>
               </figure>
             </div>
 

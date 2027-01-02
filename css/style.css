@@ -1447,9 +1447,6 @@ a.shot {
   aspect-ratio: 1;
   align-self: start;
 }
-a.shot.two {
-  aspect-ratio: 728/640;
-}
 .shot > img {
   display: block;
   width: 100%;
