@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=93b8d7cd" />
     <link rel="stylesheet" href="css/objects.css?v=0808b68e" />
 
-    <link rel="stylesheet" href="css/style.css?v=69944d0e" />
+    <link rel="stylesheet" href="css/style.css?v=45930176" />
   </head>
 
   <body>
@@ -1273,16 +1273,16 @@ function keyPressed() {
                   ><span class="says"><b>My art account</b><u>@manyam.png</u></span></a
                 >
               </div>
-              <aside class="memo" style="--r: -2.5deg">
-                <i class="sprite s-note_p"></i>
-                <div class="txt">
-                  <b>Also my work</b
-                  ><span
-                    >Two years of our school yearbook, and the SFHS Herald, our student
-                    newspaper.</span
-                  >
-                </div>
-              </aside>
+              <!-- newest posts from the art account. Instagram keeps this up to date by itself. -->
+              <div class="feed">
+                <i class="sprite s-strip"></i>
+                <iframe
+                  src="https://www.instagram.com/manyam.png/embed/"
+                  title="Latest posts from @manyam.png on Instagram"
+                  loading="lazy"
+                  scrolling="no"
+                ></iframe>
+              </div>
             </header>
             <button class="pin" type="button" data-power="shoto" aria-label="Shoto's ice and fire, an enamel pin: click it" style="left: -64px; top: 170px; --pr: -7deg; --mx: 60%">
               <img src="assets/objects/pin_shoto.webp" alt="" width="480" height="480" draggable="false" />

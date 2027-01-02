@@ -903,6 +903,32 @@ a.note:hover b {
   border-bottom: 4px solid var(--accent);
 }
 
+/* the newest Instagram posts, taped to the page */
+.feed {
+  position: relative;
+  container-type: inline-size;
+  background: #fff;
+  box-shadow:
+    0 0 1px rgba(4, 14, 32, 0.5),
+    2px 3px 5px rgba(4, 14, 32, 0.2),
+    8px 12px 22px rgba(4, 14, 32, 0.2);
+}
+.feed iframe {
+  display: block;
+  width: 100%;
+  height: calc(66.7cqw + 194px); /* Instagram's header, then two rows of three square pictures */
+  border: 0;
+}
+.feed .s-strip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: 46%;
+  translate: -50% -60%;
+  pointer-events: none;
+}
+
 /* ============ the GO BEYOND! note, and the enamel pins on the inner pages ============ */
 .beyond {
   position: absolute;
