@@ -679,8 +679,7 @@ blockquote {
   rotate: 2deg;
   scale: 1.04;
 }
-.photo .card,
-.snap {
+.photo .card {
   padding: calc(0.3 * var(--cm)) calc(0.3 * var(--cm)) 0;
   background: #fbfaf6;
   box-shadow:
@@ -706,21 +705,6 @@ blockquote {
   font-size: calc(0.36 * var(--cm));
   line-height: 1.4;
   text-align: center;
-}
-/* the same photo on the About me page */
-.snap {
-  position: relative;
-  width: 290px;
-  margin: 6px 0 0 -14px;
-  padding: 15px 15px 52px;
-  rotate: 3deg;
-}
-.snap .s-strip {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 62%;
-  translate: -50% -52%;
 }
 /* About me: a photo with its words beside it */
 .playing {
@@ -2133,10 +2117,6 @@ dialog button {
   }
   .playing figcaption {
     font-size: 22px;
-  }
-  .snap {
-    width: min(240px, 64vw);
-    margin: 34px 0 0 8px;
   }
   .subnotes.four {
     grid-template-columns: 1fr 1fr;
