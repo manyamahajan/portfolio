@@ -1914,6 +1914,43 @@ dialog button {
 .timeline .role time {
   text-align: right;
 }
+/* On wide screens the titles alternate between the left and right side.
+   New entries fall into place by themselves. */
+@media (min-width: 821px) {
+  .project:nth-of-type(odd):not(.lead) {
+    grid-template-columns: 6fr 5fr;
+  }
+  .project:nth-of-type(odd):not(.lead) > .shot {
+    order: 1;
+  }
+  #p-robotics .role {
+    grid-template-columns: 5fr 6fr;
+  }
+  #p-programming .role {
+    grid-template-columns: 2fr 3fr;
+  }
+  #p-programming .role:nth-of-type(odd) {
+    grid-template-columns: 3fr 2fr;
+  }
+  #p-programming .role:nth-of-type(odd) time {
+    order: 1;
+    text-align: right;
+  }
+  .timeline .role {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 76px;
+  }
+  .timeline .role::before {
+    left: calc(50% - 8.5px);
+  }
+  .timeline .role::after {
+    left: calc(50% - 1.5px);
+  }
+  .timeline .role:nth-of-type(odd) time {
+    order: 1;
+    text-align: left;
+  }
+}
 
 .foot {
   display: flex;
