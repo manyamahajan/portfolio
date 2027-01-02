@@ -34,6 +34,7 @@ const names = {
   programming: "Programming",
   design: "Graphic Design",
   leadership: "Leadership",
+  captain: "Technology Captain",
 };
 function route(ev) {
   if (location.hash === "#generative") history.replaceState(null, "", "#programming"); // its old address
