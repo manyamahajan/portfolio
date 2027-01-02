@@ -1485,6 +1485,22 @@ a.shot {
 .project.lead h3 {
   font-size: 34px;
 }
+/* one wide photo under the text and picture */
+.project .wide {
+  grid-column: 1 / -1;
+  order: 2;
+  margin: 0;
+}
+.project .wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project .wide figcaption {
+  margin-top: 14px;
+  font: 800 20px/1.3 var(--display);
+  letter-spacing: -0.03em;
+}
 .project p {
   margin: 12px 0 16px;
 }
