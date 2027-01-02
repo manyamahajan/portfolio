@@ -1937,13 +1937,10 @@ dialog button {
   #p-robotics .role {
     grid-template-columns: 5fr 6fr;
   }
-  #p-programming .role {
-    grid-template-columns: 2fr 3fr;
+  #p-robotics .role:nth-of-type(odd) {
+    grid-template-columns: 6fr 5fr;
   }
-  #p-programming .role:nth-of-type(odd) {
-    grid-template-columns: 3fr 2fr;
-  }
-  #p-programming .role:nth-of-type(odd) time {
+  #p-robotics .role:nth-of-type(odd) time {
     order: 1;
     text-align: right;
   }
