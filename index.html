@@ -688,9 +688,8 @@
 
       <!-- =====================================================================
      PROGRAMMING
-     Add an entry: copy one <article class="role"> ... </article>.
-     Have code online? Add a link in the text, for example
-       <a href="https://github.com/you/project">See the code</a>
+     Each piece of generative art is one <article class="art"> ... </article>.
+     Its sketch is the file of the same name in the art folder.
      ===================================================================== -->
       <section
         class="page"
@@ -721,6 +720,10 @@
                   boards, reading sensors and deciding what happens next, and Java for computer
                   science at school.
                 </p>
+                <p>
+                  I also make generative art with p5.js. Click a picture below and the code draws a
+                  new one.
+                </p>
               </div>
               <aside class="memo" style="--r: -3deg">
                 <i class="sprite s-note_l"></i>
@@ -732,150 +735,6 @@
                   >
                 </div>
               </aside>
-            </header>
-
-            <!-- More programming: each sticky note opens its own page (further down this file). -->
-            <nav class="subnotes" aria-label="More programming">
-              <a class="note" href="#generative" style="--r: 4deg"
-                ><i class="sprite s-note_y"></i
-                ><span class="txt"><b>Generative Art</b><small>Art made with code</small></span></a
-              >
-              <a class="note" href="#gamedev" style="--r: -2.5deg"
-                ><i class="sprite s-note_p"></i
-                ><span class="txt"><b>Game Development</b><small>Coming soon</small></span></a
-              >
-              <a class="note" href="#datascience" style="--r: 1.5deg"
-                ><i class="sprite s-note_g"></i
-                ><span class="txt"><b>Data Science</b><small>Coming soon</small></span></a
-              >
-            </nav>
-
-            <article class="role">
-              <time>2025</time>
-              <div>
-                <h3>Aerovate</h3>
-                <p class="where">
-                  C++ on ESP32, with Blynk. <a href="#aerovate">See the project</a> or
-                  <a href="https://github.com/MakersAsylumIndia/IS2025_Aerovate" target="_blank" rel="noopener">the code on GitHub</a>.
-                </p>
-                <ul>
-                  <li>Reads gas and temperature sensors in real time.</li>
-                  <li>Shows the readings on an LCD and in a phone app.</li>
-                  <li>Turns on a fan when pollutants pass a safe limit.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="role">
-              <time>2024</time>
-              <div>
-                <h3>FlowSync</h3>
-                <p class="where">
-                  C++ on Arduino, with Bluetooth. <a href="#flowsync">See the project</a>.
-                </p>
-                <ul>
-                  <li>Tracks pH, turbidity, water level and temperature inside a water bottle.</li>
-                  <li>Sends the data to a phone app, which reminds you to drink and refill.</li>
-                  <li>Took patient work on sensor calibration and the wireless link.</li>
-                </ul>
-              </div>
-              <button class="part" data-part="base" aria-label="Robot part: wheels">
-                <i class="sprite s-r_base"></i>
-              </button>
-            </article>
-            <article class="role">
-              <time>2024</time>
-              <div>
-                <h3>Racing robot</h3>
-                <p class="where">C++ on Arduino</p>
-                <ul>
-                  <li>
-                    Programmed the robot at a national workshop, where I was named Best Programmer
-                    and our team won Best Team.
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article class="role">
-              <time>2025</time>
-              <div>
-                <h3>Wharton Data Science Competition</h3>
-                <p class="where">Wharton School, University of Pennsylvania</p>
-                <ul>
-                  <li>Competed in the global data analytics competition.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="role">
-              <time>2023 to 2026</time>
-              <div>
-                <h3>C.O.D.E. Hack</h3>
-                <p class="where">
-                  <a href="https://sfhscodehack.com" target="_blank" rel="noopener"
-                    >Our school's international virtual hackathon</a
-                  >
-                </p>
-                <ul>
-                  <li>Headed the IT department and led the organising committee.</li>
-                  <li>Helped bring in more than 300 participants in 2025.</li>
-                </ul>
-              </div>
-            </article>
-
-            <section class="kit">
-              <h3>What I work with</h3>
-              <ul>
-                <li>C++ on Arduino</li>
-                <li>Java</li>
-                <li>ESP32</li>
-                <li>Blynk apps</li>
-                <li>Bluetooth</li>
-                <li>Sensor calibration</li>
-              </ul>
-            </section>
-            <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook, an enamel pin: click it" style="left: -62px; top: 1010px; --pr: -6deg; --mx: 8%">
-              <img src="assets/objects/pin_deku.webp" alt="" width="480" height="480" draggable="false" />
-            </button>
-            <footer class="foot">
-              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
-                >manyamahajan2008@gmail.com</a
-              ><a class="go" href="#design">Next: Graphic Design</a>
-            </footer>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- =====================================================================
-     GENERATIVE ART (opened from a sticky note on the Programming page)
-     Replace the "coming soon" box with your work. For example:
-       a project:  copy an <article class="role"> ... </article> from Programming
-       a picture:  <div class="shot"><img src="images/generative/piece.jpg" alt="What it shows"></div>
-       some code:  <pre class="code">your code here</pre>
-     ===================================================================== -->
-      <section
-        class="page"
-        id="p-generative"
-        aria-label="Generative Art"
-        style="--accent: var(--programming)"
-      >
-        <div class="wrap">
-          <nav class="tabs" aria-label="Sections">
-            <a class="home" href="#home"><span>Desk</span></a>
-            <a href="#robotics" style="--t: var(--flag-robotics)"><span>Robotics</span></a>
-            <a href="#programming" style="--t: var(--flag-programming)" aria-current="page"
-              ><span>Programming</span></a
-            >
-            <a href="#design" style="--t: var(--flag-design)"
-              ><span><b class="long">Graphic </b>Design</span></a
-            >
-            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
-          </nav>
-          <div class="sheet">
-            <p class="crumb"><a href="#programming">Programming</a> / Generative Art</p>
-            <header class="head">
-              <div>
-                <h2 tabindex="-1">Generative Art</h2>
-              </div>
             </header>
 
             <!-- one piece of art. data-sketch is the file name in the art folder -->
@@ -1073,10 +932,27 @@ function keyPressed() {
               </details>
             </article>
 
+            <section class="kit">
+              <h3>What I work with</h3>
+              <ul>
+                <li>C++ on Arduino</li>
+                <li>Java</li>
+                <li>ESP32</li>
+                <li>Blynk apps</li>
+                <li>Bluetooth</li>
+                <li>Sensor calibration</li>
+              </ul>
+              <button class="part" data-part="base" aria-label="Robot part: wheels">
+                <i class="sprite s-r_base"></i>
+              </button>
+            </section>
+            <button class="pin" type="button" data-power="deku" aria-label="Deku's hero notebook, an enamel pin: click it" style="left: -62px; top: 1010px; --pr: -6deg; --mx: 8%">
+              <img src="assets/objects/pin_deku.webp" alt="" width="480" height="480" draggable="false" />
+            </button>
             <footer class="foot">
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
-              ><a class="go" href="#programming">Back to Programming</a>
+              ><a class="go" href="#design">Next: Graphic Design</a>
             </footer>
           </div>
         </div>
@@ -1376,100 +1252,6 @@ function keyPressed() {
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
               ><a class="go" href="#robotics">Back to Robotics</a>
-            </footer>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-     GAME DEVELOPMENT (opened from a sticky note on the Programming page)
-     Replace the "coming soon" box with your work. For example:
-       a project:  copy an <article class="role"> ... </article> from Programming
-       a picture:  <div class="shot"><img src="images/gamedev/piece.jpg" alt="What it shows"></div>
-       some code:  <pre class="code">your code here</pre>
-     ===================================================================== -->
-      <section
-        class="page"
-        id="p-gamedev"
-        aria-label="Game Development"
-        style="--accent: var(--programming)"
-      >
-        <div class="wrap">
-          <nav class="tabs" aria-label="Sections">
-            <a class="home" href="#home"><span>Desk</span></a>
-            <a href="#robotics" style="--t: var(--flag-robotics)"><span>Robotics</span></a>
-            <a href="#programming" style="--t: var(--flag-programming)" aria-current="page"
-              ><span>Programming</span></a
-            >
-            <a href="#design" style="--t: var(--flag-design)"
-              ><span><b class="long">Graphic </b>Design</span></a
-            >
-            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
-          </nav>
-          <div class="sheet">
-            <p class="crumb"><a href="#programming">Programming</a> / Game Development</p>
-            <header class="head">
-              <div>
-                <h2 tabindex="-1">Game Development</h2>
-              </div>
-            </header>
-
-            <div class="soon">
-              <b>Coming soon</b>
-              <span>Games and how they were made will go here.</span>
-            </div>
-
-            <footer class="foot">
-              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
-                >manyamahajan2008@gmail.com</a
-              ><a class="go" href="#programming">Back to Programming</a>
-            </footer>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-     DATA SCIENCE (opened from a sticky note on the Programming page)
-     Replace the "coming soon" box with your work. For example:
-       a project:  copy an <article class="role"> ... </article> from Programming
-       a picture:  <div class="shot"><img src="images/datascience/piece.jpg" alt="What it shows"></div>
-       some code:  <pre class="code">your code here</pre>
-     ===================================================================== -->
-      <section
-        class="page"
-        id="p-datascience"
-        aria-label="Data Science"
-        style="--accent: var(--programming)"
-      >
-        <div class="wrap">
-          <nav class="tabs" aria-label="Sections">
-            <a class="home" href="#home"><span>Desk</span></a>
-            <a href="#robotics" style="--t: var(--flag-robotics)"><span>Robotics</span></a>
-            <a href="#programming" style="--t: var(--flag-programming)" aria-current="page"
-              ><span>Programming</span></a
-            >
-            <a href="#design" style="--t: var(--flag-design)"
-              ><span><b class="long">Graphic </b>Design</span></a
-            >
-            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
-          </nav>
-          <div class="sheet">
-            <p class="crumb"><a href="#programming">Programming</a> / Data Science</p>
-            <header class="head">
-              <div>
-                <h2 tabindex="-1">Data Science</h2>
-              </div>
-            </header>
-
-            <div class="soon">
-              <b>Coming soon</b>
-              <span>Projects and what the data showed will go here.</span>
-            </div>
-
-            <footer class="foot">
-              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
-                >manyamahajan2008@gmail.com</a
-              ><a class="go" href="#programming">Back to Programming</a>
             </footer>
           </div>
         </div>
@@ -1996,13 +1778,13 @@ function keyPressed() {
 
     <!-- config.js must come first and start.js last -->
     <script src="js/config.js?v=9239cc87"></script>
-    <script src="js/site.js?v=792ea60b"></script>
+    <script src="js/site.js?v=d8e642ff"></script>
     <script src="js/desk.js?v=aa843431"></script>
     <script src="js/paint.js?v=f814dcb8"></script>
     <script src="js/robot.js?v=ad2fa274"></script>
     <script src="js/powers.js?v=8d6a7bbf"></script>
     <script src="js/tidy.js?v=b7a76ce0"></script>
-    <script src="js/art.js?v=536036e7"></script>
+    <script src="js/art.js?v=74f5615a"></script>
     <script src="js/start.js?v=180b2469"></script>
   </body>
 </html>

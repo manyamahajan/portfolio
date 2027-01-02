@@ -32,13 +32,11 @@ const names = {
   aerovate: "Aerovate",
   flowsync: "FlowSync",
   programming: "Programming",
-  generative: "Generative Art",
-  gamedev: "Game Development",
-  datascience: "Data Science",
   design: "Graphic Design",
   leadership: "Leadership",
 };
 function route(ev) {
+  if (location.hash === "#generative") history.replaceState(null, "", "#programming"); // its old address
   const id = names[location.hash.slice(1)] ? location.hash.slice(1) : "home";
   $(".page").forEach((p) => p.classList.toggle("on", p.id === "p-" + id));
   document.title = id === "home" ? `${ME.name}, portfolio` : `${names[id]}, ${ME.name}`;

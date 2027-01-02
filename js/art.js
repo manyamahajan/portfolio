@@ -1,4 +1,4 @@
-/* the Generative Art page: runs a sketch from the art folder and connects its controls.
+/* generative art on the Programming page: runs a sketch from the art folder and connects its controls.
    A control named "density" changes settings.density in the sketch, and so on. */
 $(".art").forEach((art) => {
   const page = art.closest(".page"),
