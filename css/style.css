@@ -1453,6 +1453,16 @@ a.shot {
   height: 100%;
   object-fit: cover;
 }
+/* a picture with no background, set on the blueprint mat */
+.shot.cutout {
+  aspect-ratio: 1;
+  align-self: start;
+}
+.shot.cutout > img {
+  box-sizing: border-box;
+  padding: 7%;
+  object-fit: contain;
+}
 .shot .sprite {
   position: absolute;
 }
