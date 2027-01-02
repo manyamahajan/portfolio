@@ -722,6 +722,24 @@ blockquote {
   width: 62%;
   translate: -50% -52%;
 }
+/* About me: a photo with its words beside it */
+.playing {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  margin: 0 0 64px;
+}
+.playing img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.playing figcaption {
+  max-width: 15em;
+  font: 800 30px/1.2 var(--display);
+  letter-spacing: -0.04em;
+}
 .find {
   display: flex;
   flex-wrap: wrap;
@@ -2107,6 +2125,14 @@ dialog button {
     inset: auto !important;
     width: 116px;
     margin: 8px 0 20px var(--mx);
+  }
+  .playing {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 48px;
+  }
+  .playing figcaption {
+    font-size: 22px;
   }
   .snap {
     width: min(240px, 64vw);
