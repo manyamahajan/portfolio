@@ -1404,7 +1404,12 @@ a.note:hover b {
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/44px 44px,
     radial-gradient(120% 120% at 20% 10%, #2f639f, #1a4579);
 }
+a.shot {
+  display: block;
+  align-self: start;
+}
 .shot > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
