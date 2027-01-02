@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="css/fonts.css?v=93b8d7cd" />
     <link rel="stylesheet" href="css/objects.css?v=0808b68e" />
 
-    <link rel="stylesheet" href="css/style.css?v=7c3a19d5" />
+    <link rel="stylesheet" href="css/style.css?v=b5a76d4a" />
   </head>
 
   <body>
@@ -597,6 +597,10 @@
                   <dt>Built with</dt>
                   <dd>ESP32, C++, MQ gas sensors, Blynk</dd>
                 </dl>
+                <p class="find">
+                  <a class="go" href="#aerovate">See the project and video</a>
+                  <a class="go" href="https://github.com/MakersAsylumIndia/IS2025_Aerovate" target="_blank" rel="noopener">GitHub</a>
+                </p>
               </div>
             </article>
 
@@ -729,7 +733,10 @@
               <time>2025</time>
               <div>
                 <h3>Aerovate</h3>
-                <p class="where">C++ on ESP32, with Blynk</p>
+                <p class="where">
+                  C++ on ESP32, with Blynk. <a href="#aerovate">See the project</a> or
+                  <a href="https://github.com/MakersAsylumIndia/IS2025_Aerovate" target="_blank" rel="noopener">the code on GitHub</a>.
+                </p>
                 <ul>
                   <li>Reads gas and temperature sensors in real time.</li>
                   <li>Shows the readings on an LCD and in a phone app.</li>
@@ -1047,6 +1054,141 @@ function keyPressed() {
               <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
                 >manyamahajan2008@gmail.com</a
               ><a class="go" href="#programming">Back to Programming</a>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+     AEROVATE (opened from the Aerovate project on the Robotics page)
+     The video is files/aerovate-in-action.mp4; pictures are in images/aerovate
+     ===================================================================== -->
+      <section class="page" id="p-aerovate" aria-label="Aerovate" style="--accent: var(--robotics)">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Sections">
+            <a class="home" href="#home"><span>Desk</span></a>
+            <a href="#robotics" style="--t: var(--flag-robotics)" aria-current="page"><span>Robotics</span></a>
+            <a href="#programming" style="--t: var(--flag-programming)"><span>Programming</span></a>
+            <a href="#design" style="--t: var(--flag-design)"
+              ><span><b class="long">Graphic </b>Design</span></a
+            >
+            <a href="#leadership" style="--t: var(--flag-leadership)"><span>Leadership</span></a>
+          </nav>
+          <div class="sheet">
+            <p class="crumb"><a href="#robotics">Robotics</a> / Aerovate</p>
+            <div class="aero">
+              <div>
+                <h2 tabindex="-1">Aerovate</h2>
+                <p>
+                  A small device that watches the air in a room. It shows the readings on its own
+                  screen and on your phone, and switches on fans when the air gets bad.
+                </p>
+                <dl class="facts">
+                  <dt>When</dt>
+                  <dd>Jul 2025</dd>
+                  <dt>Where</dt>
+                  <dd>Makers Asylum</dd>
+                  <dt>Team</dt>
+                  <dd>Manya Mahajan, Aditya Borele and Taher Kachwala</dd>
+                  <dt>My part</dt>
+                  <dd>Led the design and fabrication of the housing</dd>
+                </dl>
+                <p class="find">
+                  <a class="go" href="https://github.com/MakersAsylumIndia/IS2025_Aerovate" target="_blank" rel="noopener">Code and files on GitHub</a>
+                </p>
+                <h3>The problem</h3>
+                <p>
+                  Indoor air can carry carbon monoxide, smoke and other harmful gases without anyone
+                  noticing. We wanted a monitor that is small, affordable and easy to read, and that
+                  does something about the problem instead of only reporting it.
+                </p>
+              </div>
+              <figure class="clip">
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="images/aerovate/poster.webp"
+                  width="568"
+                  height="788"
+                  aria-label="Aerovate reacting to smoke"
+                >
+                  <source src="files/aerovate-in-action.mp4" type="video/mp4" />
+                </video>
+                <figcaption>Aerovate in action: smoke is brought close, the screen changes and the fans start. 31 seconds.</figcaption>
+              </figure>
+            </div>
+
+            <h3>How it works</h3>
+            <ol class="steps">
+              <li><b>Sense</b>Three gas sensors and a temperature sensor take a reading every second.</li>
+              <li><b>Show</b>Each level appears on the screen as a green, yellow or red bar.</li>
+              <li><b>Send</b>An ESP32 sends the numbers over Wi-Fi to the Blynk app, which warns you about smoke.</li>
+              <li><b>Act</b>When a level passes the safe limit, a relay switches on the fans.</li>
+            </ol>
+
+            <h3>What is inside</h3>
+            <div class="inside">
+              <figure>
+                <img src="images/aerovate/circuit.webp" alt="Circuit diagram: an ESP32 connected to three gas sensors, a temperature sensor, a screen, a relay, four fans and a power supply" width="1200" height="732" loading="lazy" />
+                <figcaption>The circuit</figcaption>
+              </figure>
+              <dl class="facts">
+                <dt>MQ-2</dt>
+                <dd>Smoke and flammable gases</dd>
+                <dt>MQ-7</dt>
+                <dd>Carbon monoxide</dd>
+                <dt>MQ-135</dt>
+                <dd>Other harmful gases</dd>
+                <dt>DHT</dt>
+                <dd>Temperature</dd>
+                <dt>ESP32</dt>
+                <dd>Runs the code and the Wi-Fi</dd>
+                <dt>Relay</dt>
+                <dd>Turns the fans on and off</dd>
+              </dl>
+            </div>
+
+            <h3>From a cardboard box to a finished case</h3>
+            <div class="shots">
+              <figure>
+                <img src="images/aerovate/box.webp" alt="A cardboard box with two small fans fitted into it" width="1000" height="750" loading="lazy" />
+                <figcaption>First, a cardboard box to test the layout</figcaption>
+              </figure>
+              <figure>
+                <img src="images/aerovate/sketch.webp" alt="Pen sketch of the case with its screen, sensor holes and cable hole labelled" width="1000" height="750" loading="lazy" />
+                <figcaption>The sketch for the final shape</figcaption>
+              </figure>
+              <figure>
+                <img src="images/aerovate/second.webp" alt="A clear case with the wiring visible and a black top holding the screen" width="750" height="1000" loading="lazy" />
+                <figcaption>A clear case with the screen on top</figcaption>
+              </figure>
+              <figure>
+                <img src="images/aerovate/final.webp" alt="The black case with a screen opening and holes for the sensors" width="750" height="1000" loading="lazy" />
+                <figcaption>The final case, with holes for the sensors</figcaption>
+              </figure>
+              <figure>
+                <img src="images/aerovate/board.webp" alt="The ESP32 and four sensors laid out on a perforated board" width="1000" height="750" loading="lazy" />
+                <figcaption>The parts laid out on the board</figcaption>
+              </figure>
+              <figure>
+                <img src="images/aerovate/screen.webp" alt="The screen showing harmful gas, smoke and carbon monoxide levels as coloured bars" width="750" height="1000" loading="lazy" />
+                <figcaption>The screen: green is fine, yellow is a warning</figcaption>
+              </figure>
+            </div>
+
+            <h3>What went wrong</h3>
+            <ul class="wrong">
+              <li>It was our first time soldering on a zero PCB, and we burnt some of the copper pads.</li>
+              <li>We broke a temperature sensor while trying to desolder it.</li>
+              <li>At one point the gas sensors stopped working, and libraries for them were hard to find.</li>
+              <li>The screens and the power supply both gave us trouble before they worked.</li>
+            </ul>
+
+            <footer class="foot">
+              <a class="go" data-mail data-show href="mailto:manyamahajan2008@gmail.com"
+                >manyamahajan2008@gmail.com</a
+              ><a class="go" href="#robotics">Back to Robotics</a>
             </footer>
           </div>
         </div>
@@ -1667,7 +1809,7 @@ function keyPressed() {
 
     <!-- config.js must come first and start.js last -->
     <script src="js/config.js?v=9239cc87"></script>
-    <script src="js/site.js?v=3972439c"></script>
+    <script src="js/site.js?v=63ed7098"></script>
     <script src="js/desk.js?v=aa843431"></script>
     <script src="js/paint.js?v=f814dcb8"></script>
     <script src="js/robot.js?v=ad2fa274"></script>

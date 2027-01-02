@@ -29,6 +29,7 @@ const names = {
   home: "portfolio",
   about: "About me",
   robotics: "Robotics",
+  aerovate: "Aerovate",
   programming: "Programming",
   generative: "Generative Art",
   gamedev: "Game Development",
@@ -41,6 +42,7 @@ function route(ev) {
   $(".page").forEach((p) => p.classList.toggle("on", p.id === "p-" + id));
   document.title = id === "home" ? `${ME.name}, portfolio` : `${names[id]}, ${ME.name}`;
   scrollTo(0, 0);
+  $("video").forEach((v) => v.pause()); // a video stops when you leave its page
   if (ev) document.querySelector(`#p-${id} h2`)?.focus({ preventScroll: true });
   fitName();
 }
