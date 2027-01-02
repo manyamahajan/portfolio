@@ -1229,6 +1229,31 @@ a.note:hover b {
   grid-template-columns: repeat(3, 1fr);
   gap: 30px 24px;
 }
+#p-aerovate .app img {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+.inside .facts {
+  margin-top: 18px;
+}
+.inside figure + .facts {
+  margin-top: 0;
+}
+#p-aerovate .small {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.sketches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 24px;
+}
+.sketches a {
+  display: block;
+  border: 1px solid var(--rule);
+}
 #p-aerovate .shots img {
   aspect-ratio: 1;
   object-fit: cover;
@@ -1914,6 +1939,7 @@ dialog button {
     width: 116px;
   }
   .aero,
+  .sketches,
   .inside {
     grid-template-columns: minmax(0, 1fr);
   }
