@@ -1465,27 +1465,33 @@ a.shot {
   border-top: 1px solid var(--rule);
 }
 .project.lead {
-  grid-template-columns: 1fr;
-  gap: 28px;
   padding-top: 0;
   border: 0;
 }
 .project.lead .shot {
-  aspect-ratio: 21/9;
+  aspect-ratio: 3/4;
+  align-self: start;
 }
-.project.lead .body {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: 0 40px;
+.project.lead .s-wheel {
+  width: 88%;
+  left: -12%;
+  top: -3%;
+}
+.project.lead .s-board {
+  width: 74%;
+  left: 27%;
+  top: 41%;
+}
+.project.lead .s-wires {
+  width: 62%;
+  left: 3%;
+  top: 74%;
 }
 .project.lead h3 {
-  font-size: 40px;
+  font-size: 34px;
 }
 .project p {
   margin: 12px 0 16px;
-}
-.project.lead .body p {
-  margin-top: 0;
 }
 /* the engineering notebook: its cover lying on the page, which opens the PDF */
 .booklet {
@@ -1917,10 +1923,10 @@ dialog button {
 /* On wide screens the titles alternate between the left and right side.
    New entries fall into place by themselves. */
 @media (min-width: 821px) {
-  .project:nth-of-type(odd):not(.lead) {
+  .project:nth-of-type(odd) {
     grid-template-columns: 6fr 5fr;
   }
-  .project:nth-of-type(odd):not(.lead) > .shot {
+  .project:nth-of-type(odd) > .shot {
     order: 1;
   }
   #p-robotics .role {
@@ -2127,7 +2133,6 @@ dialog button {
   .demo,
   .head,
   .project,
-  .project.lead .body,
   .kit {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -2144,6 +2149,21 @@ dialog button {
   }
   .project.lead .shot {
     aspect-ratio: 2;
+  }
+  .project.lead .s-wheel {
+    width: 48%;
+    left: 0;
+    top: -6%;
+  }
+  .project.lead .s-board {
+    width: 40%;
+    left: 36%;
+    top: 4%;
+  }
+  .project.lead .s-wires {
+    width: 34%;
+    left: 67%;
+    top: 24%;
   }
   .project.lead h3 {
     font-size: 30px;
